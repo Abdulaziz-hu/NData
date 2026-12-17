@@ -1,4 +1,6 @@
 # NData
+> [!WARNING]
+> **Placeholder Data:** The hardware records currently in this repository are placeholder data for development and testing. They will be replaced with real, verified specifications soon.
 
 A free, open archive of hardware history.
 
