@@ -1,0 +1,12 @@
+---
+import L from '../../../layouts/BaseLayout.astro';
+import {devices,REPO} from '../../../utils/site';
+import {asset} from '../../../utils/site';
+export function getStaticPaths() {
+  return devices.map((d) => ({ params: { category: d.category, slug: d.id }, props: { d } }));
+}
+
+const {d}=Astro.props;
+---
+<L title={d.name}><h1>{d.name}</h1><p>{d.summary}</p><div class="flex gap-4 overflow-x-auto">{d.images?.map((i)=><img class="h-64" src={asset(i)} alt={d.name}/>)}</div><dl>{[['Maker',d.manufacturer],['Released',d.release_date||'Unknown'],...Object.entries(d.specs)].map(([k,v])=><div class="spec"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>{d.launch_price_usd!=null&&<p>Launch price: <strong data-usd={d.launch_price_usd}>${d.launch_price_usd}</strong></p>}
+{d.diy_resources?.length>0&&<><h2>Repair guides</h2>{d.diy_resources.map((r)=><p><a href={r.url}>{r.title}</a></p>)}</>}<details><summary>Raw JSON</summary><pre class="text-xs whitespace-pre-wrap">{JSON.stringify({...d,file:undefined},null,2)}</pre></details><p class="flex flex-wrap gap-2 mt-6"><a class="btn-raw" href={REPO+'/edit/main'+d.file}>Edit on GitHub</a><a class="btn-raw" href={REPO+'/issues/new?title='+encodeURIComponent('Error: '+d.id)}>Report error</a></p></L>

@@ -1,0 +1,20 @@
+{
+  "id": "samsung-galaxy-buds2-pro",
+  "name": "Galaxy Buds2 Pro",
+  "category": "wearables",
+  "manufacturer": "Samsung",
+  "release_date": "",
+  "launch_price_usd": 229,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Hi-Fi sound with 360 Audio and intelligent ANC.",
+  "specs": {
+    "driver": "10mm 2-way",
+    "anc": "Intelligent ANC",
+    "battery": "8 hours (ANC off), 29 hours (with case)",
+    "audio": "24-bit Hi-Fi, 360 Audio",
+    "codec": "SSC HiFi"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

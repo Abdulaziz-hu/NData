@@ -1,0 +1,20 @@
+{
+  "id": "dji-action-4",
+  "name": "Action 4",
+  "category": "cameras",
+  "manufacturer": "DJI",
+  "release_date": "",
+  "launch_price_usd": 399,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Rugged action camera with 4K 120fps and 10m waterproof.",
+  "specs": {
+    "sensor": "1/1.3-inch CMOS",
+    "video": "4K 120fps, 2.7K 240fps",
+    "stabilization": "RockSteady 3.0+",
+    "waterproof": "10m without case",
+    "screen": "Dual touchscreens"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

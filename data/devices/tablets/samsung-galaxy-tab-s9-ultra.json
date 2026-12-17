@@ -1,0 +1,21 @@
+{
+  "id": "samsung-galaxy-tab-s9-ultra",
+  "name": "Galaxy Tab S9 Ultra",
+  "category": "tablets",
+  "manufacturer": "Samsung",
+  "release_date": "",
+  "launch_price_usd": 1199,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Massive 14.6-inch AMOLED display with S Pen included.",
+  "specs": {
+    "processor": "Snapdragon 8 Gen 2",
+    "ram": "12GB",
+    "storage": "256GB",
+    "display": "14.6-inch Dynamic AMOLED 2X 120Hz",
+    "battery": "11200 mAh",
+    "s_pen": "Included in box"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "oppo-find-x7-ultra",
+  "name": "Find X7 Ultra",
+  "category": "smartphones",
+  "manufacturer": "OPPO",
+  "release_date": "",
+  "launch_price_usd": 1099,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Dual periscope telephoto system with Hasselblad collaboration.",
+  "specs": {
+    "processor": "Snapdragon 8 Gen 3",
+    "ram": "16GB",
+    "storage": "512GB",
+    "display": "6.82-inch LTPO AMOLED",
+    "camera_main": "50MP Sony LYT-900",
+    "telephoto": "Dual Periscope (3x + 6x)",
+    "battery": "5000 mAh"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

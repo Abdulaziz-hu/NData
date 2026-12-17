@@ -1,0 +1,21 @@
+{
+  "id": "apple-macbook-pro-16",
+  "name": "MacBook Pro 16",
+  "category": "laptops",
+  "manufacturer": "Apple",
+  "release_date": "",
+  "launch_price_usd": 2499,
+  "image_url": "",
+  "image_license": "",
+  "summary": "The ultimate creative workstation with the M3 Max chip.",
+  "specs": {
+    "processor": "Apple M3 Max (16-core CPU)",
+    "gpu": "40-core GPU",
+    "ram": "48GB Unified Memory",
+    "storage": "1TB SSD",
+    "display": "16.2-inch Liquid Retina XDR",
+    "battery_life": "Up to 22 hours"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

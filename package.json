@@ -1,0 +1,24 @@
+{
+  "name": "ndata",
+  "version": "2.0.0",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validate.mjs",
+    "prebuild": "npm run validate && node scripts/prebuild.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "postbuild": "node scripts/postbuild.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dotgothic16": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "astro": "^7.5.2",
+    "lucide": "^0.577.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

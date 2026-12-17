@@ -1,0 +1,21 @@
+{
+  "id": "apple-ipad-pro-12-9-m2",
+  "name": "iPad Pro 12.9 (M2)",
+  "category": "tablets",
+  "manufacturer": "Apple",
+  "release_date": "",
+  "launch_price_usd": 1099,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Ultimate tablet with M2 chip and stunning Liquid Retina XDR display.",
+  "specs": {
+    "processor": "Apple M2",
+    "ram": "8GB",
+    "storage": "128GB",
+    "display": "12.9-inch Liquid Retina XDR",
+    "connectivity": "Wi-Fi 6E, 5G",
+    "pencil": "Apple Pencil (2nd Gen)"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

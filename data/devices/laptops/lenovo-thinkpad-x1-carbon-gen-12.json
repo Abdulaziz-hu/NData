@@ -1,0 +1,22 @@
+{
+  "id": "lenovo-thinkpad-x1-carbon-gen-12",
+  "name": "ThinkPad X1 Carbon Gen 12",
+  "category": "laptops",
+  "manufacturer": "Lenovo",
+  "release_date": "",
+  "launch_price_usd": 1899,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Business ultrabook with military-grade durability and exceptional battery life.",
+  "specs": {
+    "processor": "Intel Core Ultra 7 165U",
+    "ram": "32GB LPDDR5x",
+    "storage": "1TB PCIe Gen 4",
+    "display": "14-inch 2.8K OLED",
+    "weight": "1.12 kg",
+    "battery_life": "Up to 15 hours",
+    "durability": "MIL-STD-810H"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

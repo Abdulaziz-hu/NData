@@ -1,0 +1,20 @@
+{
+  "id": "dji-pocket-3",
+  "name": "Pocket 3",
+  "category": "cameras",
+  "manufacturer": "DJI",
+  "release_date": "",
+  "launch_price_usd": 549,
+  "image_url": "",
+  "image_license": "",
+  "summary": "3-axis gimbal camera with face tracking and 4K 120fps.",
+  "specs": {
+    "sensor": "1-inch CMOS",
+    "video": "4K 120fps",
+    "gimbal": "3-axis mechanical",
+    "tracking": "ActiveTrack 6.0",
+    "screen": "2-inch rotating touchscreen"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

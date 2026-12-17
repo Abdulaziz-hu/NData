@@ -1,0 +1,20 @@
+{
+  "id": "google-pixel-watch-2",
+  "name": "Pixel Watch 2",
+  "category": "wearables",
+  "manufacturer": "Google",
+  "release_date": "",
+  "launch_price_usd": 349,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Google's smartwatch with Fitbit integration and stress management.",
+  "specs": {
+    "processor": "Snapdragon W5",
+    "display": "1.2-inch AMOLED",
+    "battery": "24 hours",
+    "sensors": "Heart rate, SpO2, Skin temperature",
+    "features": "Fitbit integration, Safety Check"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

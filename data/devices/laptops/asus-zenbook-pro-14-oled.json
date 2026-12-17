@@ -1,0 +1,21 @@
+{
+  "id": "asus-zenbook-pro-14-oled",
+  "name": "Zenbook Pro 14 OLED",
+  "category": "laptops",
+  "manufacturer": "ASUS",
+  "release_date": "",
+  "launch_price_usd": 1599,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Creator laptop with stunning OLED display and powerful specs.",
+  "specs": {
+    "processor": "Intel Core Ultra 9 185H",
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "ram": "32GB LPDDR5x",
+    "storage": "1TB PCIe 4.0",
+    "display": "14.5-inch 2.8K OLED 120Hz",
+    "color_accuracy": "100% DCI-P3"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "samsung-galaxy-watch6-classic",
+  "name": "Galaxy Watch6 Classic",
+  "category": "wearables",
+  "manufacturer": "Samsung",
+  "release_date": "",
+  "launch_price_usd": 429,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Premium smartwatch with rotating bezel and comprehensive health tracking.",
+  "specs": {
+    "processor": "Exynos W930",
+    "display": "1.5-inch Super AMOLED",
+    "battery": "Up to 40 hours",
+    "bezel": "Physical rotating bezel",
+    "durability": "5ATM + IP68, Sapphire Crystal"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

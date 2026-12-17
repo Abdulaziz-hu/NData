@@ -1,0 +1,21 @@
+{
+  "id": "google-pixel-tablet",
+  "name": "Pixel Tablet",
+  "category": "tablets",
+  "manufacturer": "Google",
+  "release_date": "",
+  "launch_price_usd": 499,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Smart home hub and tablet in one with charging speaker dock.",
+  "specs": {
+    "processor": "Google Tensor G2",
+    "ram": "8GB",
+    "storage": "128GB",
+    "display": "11-inch LCD",
+    "hub_mode": "Charging speaker dock included",
+    "assistant": "Built-in Google Assistant"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

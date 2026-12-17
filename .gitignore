@@ -1,19 +1,4 @@
-# Editor & OS Junk
-.vscode/
-.DS_Store
-Thumbs.db
-
-# Secrets & Vercel
-.env
-.env.local
-.env.*.local
-.vercel
-.vercel_build_output/
-
-# Build & Dependencies
-node_modules/
-dist/
-out/
-
-# Personal
-notes.txt
+node_modules
+dist
+.astro
+public/api

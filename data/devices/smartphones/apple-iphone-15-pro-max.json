@@ -1,0 +1,22 @@
+{
+  "id": "apple-iphone-15-pro-max",
+  "name": "iPhone 15 Pro Max",
+  "category": "smartphones",
+  "manufacturer": "Apple",
+  "release_date": "",
+  "launch_price_usd": 1199,
+  "image_url": "",
+  "image_license": "",
+  "summary": "The most powerful iPhone ever with titanium design and A17 Pro chip.",
+  "specs": {
+    "processor": "A17 Pro (3nm)",
+    "ram": "8GB",
+    "storage": "256GB",
+    "display": "6.7-inch Super Retina XDR",
+    "camera_main": "48MP Main + 12MP Telephoto (5x)",
+    "battery": "4441 mAh",
+    "material": "Grade 5 Titanium"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

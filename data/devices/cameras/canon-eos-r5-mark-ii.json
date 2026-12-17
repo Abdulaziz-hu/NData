@@ -1,0 +1,20 @@
+{
+  "id": "canon-eos-r5-mark-ii",
+  "name": "EOS R5 Mark II",
+  "category": "cameras",
+  "manufacturer": "Canon",
+  "release_date": "",
+  "launch_price_usd": 4299,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Professional mirrorless with 8K video and advanced AI features.",
+  "specs": {
+    "sensor": "45MP Full-Frame CMOS",
+    "video": "8K 60p RAW, 4K 120p",
+    "autofocus": "Dual Pixel CMOS AF II",
+    "stabilization": "8-stops in-body stabilization",
+    "processor": "DIGIC X"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

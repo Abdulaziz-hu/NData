@@ -1,0 +1,20 @@
+{
+  "id": "fujifilm-x-t5",
+  "name": "X-T5",
+  "category": "cameras",
+  "manufacturer": "Fujifilm",
+  "release_date": "",
+  "launch_price_usd": 1699,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Retro-styled APS-C camera with 40MP sensor and film simulations.",
+  "specs": {
+    "sensor": "40.2MP X-Trans CMOS 5 HR",
+    "video": "6.2K 30p",
+    "autofocus": "425-point phase detection",
+    "stabilization": "7-stops in-body",
+    "film_simulations": "19 unique modes"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

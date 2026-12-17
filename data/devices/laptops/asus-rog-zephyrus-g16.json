@@ -1,0 +1,21 @@
+{
+  "id": "asus-rog-zephyrus-g16",
+  "name": "ROG Zephyrus G16",
+  "category": "laptops",
+  "manufacturer": "ASUS",
+  "release_date": "",
+  "launch_price_usd": 2599,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Slim gaming laptop with ROG Nebula Display and RTX 4090.",
+  "specs": {
+    "processor": "Intel Core Ultra 9 185H",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "ram": "32GB DDR5",
+    "storage": "2TB PCIe Gen4",
+    "display": "16-inch 2.5K 240Hz Mini-LED",
+    "weight": "1.95 kg"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

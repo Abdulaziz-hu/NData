@@ -1,0 +1,21 @@
+{
+  "id": "microsoft-surface-pro-9",
+  "name": "Surface Pro 9",
+  "category": "tablets",
+  "manufacturer": "Microsoft",
+  "release_date": "",
+  "launch_price_usd": 999,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Versatile 2-in-1 with Intel or ARM processor options.",
+  "specs": {
+    "processor": "Intel Core i7-1255U",
+    "ram": "16GB LPDDR5",
+    "storage": "256GB",
+    "display": "13-inch PixelSense 120Hz",
+    "battery": "Up to 15.5 hours",
+    "kickstand": "Built-in adjustable kickstand"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

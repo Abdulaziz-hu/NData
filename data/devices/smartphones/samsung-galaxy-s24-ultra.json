@@ -1,0 +1,22 @@
+{
+  "id": "samsung-galaxy-s24-ultra",
+  "name": "Galaxy S24 Ultra",
+  "category": "smartphones",
+  "manufacturer": "Samsung",
+  "release_date": "",
+  "launch_price_usd": 1299,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Titanium exterior, Galaxy AI, and the Snapdragon 8 Gen 3 for Galaxy.",
+  "specs": {
+    "processor": "Snapdragon 8 Gen 3",
+    "ram": "12GB",
+    "display": "6.8-inch QHD+ Dynamic AMOLED 2X",
+    "camera_main": "200MP Wide",
+    "stylus": "Built-in S Pen",
+    "material": "Titanium Frame",
+    "battery": "5000 mAh"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

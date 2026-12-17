@@ -1,0 +1,20 @@
+{
+  "id": "panasonic-lumix-gh6",
+  "name": "Lumix GH6",
+  "category": "cameras",
+  "manufacturer": "Panasonic",
+  "release_date": "",
+  "launch_price_usd": 2199,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Hybrid camera optimized for video with unlimited recording.",
+  "specs": {
+    "sensor": "25.2MP Live MOS",
+    "video": "5.7K 60p, 4K 120p 10-bit",
+    "stabilization": "7.5-stops in-body",
+    "recording": "Unlimited recording time",
+    "codec": "ProRes, H.265, H.264"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

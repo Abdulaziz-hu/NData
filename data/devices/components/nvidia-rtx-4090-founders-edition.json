@@ -1,0 +1,21 @@
+{
+  "id": "nvidia-rtx-4090-founders-edition",
+  "name": "RTX 4090 Founders Edition",
+  "category": "components",
+  "manufacturer": "NVIDIA",
+  "release_date": "",
+  "launch_price_usd": 1599,
+  "image_url": "",
+  "image_license": "",
+  "summary": "The apex of GPU performance for 4K gaming and AI workloads.",
+  "specs": {
+    "vram": "24GB GDDR6X",
+    "cuda_cores": "16384",
+    "boost_clock": "2.52 GHz",
+    "architecture": "Ada Lovelace",
+    "tdp": "450W",
+    "connectors": "1x HDMI 2.1, 3x DisplayPort 1.4a"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

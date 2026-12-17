@@ -1,0 +1,22 @@
+{
+  "id": "sony-xperia-1-vi",
+  "name": "Xperia 1 VI",
+  "category": "smartphones",
+  "manufacturer": "Sony",
+  "release_date": "",
+  "launch_price_usd": 1399,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Pro-grade content creation phone with 4K 120Hz HDR display.",
+  "specs": {
+    "processor": "Snapdragon 8 Gen 3",
+    "ram": "12GB",
+    "storage": "256GB",
+    "display": "6.5-inch 4K HDR OLED 120Hz",
+    "camera_main": "48MP Triple Camera System",
+    "audio": "3.5mm jack, Hi-Res Audio",
+    "battery": "5000 mAh"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

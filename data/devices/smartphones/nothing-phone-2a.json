@@ -1,0 +1,22 @@
+{
+  "id": "nothing-phone-2a",
+  "name": "Phone (2a)",
+  "category": "smartphones",
+  "manufacturer": "Nothing",
+  "release_date": "",
+  "launch_price_usd": 349,
+  "image_url": "",
+  "image_license": "",
+  "summary": "A uniquely designed smartphone focusing on transparency and core functionality.",
+  "specs": {
+    "processor": "MediaTek Dimensity 7200 Pro",
+    "ram": "12GB",
+    "storage": "256GB",
+    "display": "6.7-inch Flexible AMOLED 120Hz",
+    "battery": "5000 mAh",
+    "camera_main": "50MP + 50MP (Ultrawide)",
+    "os": "Nothing OS 2.5 (Android 14)"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

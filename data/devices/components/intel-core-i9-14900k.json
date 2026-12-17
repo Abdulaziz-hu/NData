@@ -1,0 +1,21 @@
+{
+  "id": "intel-core-i9-14900k",
+  "name": "Core i9-14900K",
+  "category": "components",
+  "manufacturer": "Intel",
+  "release_date": "",
+  "launch_price_usd": 589,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Flagship desktop processor with 24 cores and 6.0 GHz boost.",
+  "specs": {
+    "cores": "24 Cores (8P + 16E)",
+    "threads": "32 Threads",
+    "base_clock": "3.2 GHz",
+    "max_turbo": "6.0 GHz",
+    "cache": "36MB Intel Smart Cache",
+    "tdp": "125W Base, 253W Max"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

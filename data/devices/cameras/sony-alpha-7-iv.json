@@ -1,0 +1,20 @@
+{
+  "id": "sony-alpha-7-iv",
+  "name": "Alpha 7 IV",
+  "category": "cameras",
+  "manufacturer": "Sony",
+  "release_date": "",
+  "launch_price_usd": 2499,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Versatile full-frame mirrorless camera for photo and video.",
+  "specs": {
+    "sensor": "33MP Full-Frame Exmor R",
+    "video": "4K 60p 10-bit 4:2:2",
+    "autofocus": "759-point phase detection",
+    "stabilization": "5-axis in-body stabilization",
+    "viewfinder": "3.69m-dot OLED EVF"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

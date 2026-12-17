@@ -1,0 +1,21 @@
+{
+  "id": "amd-ryzen-7-7800x3d",
+  "name": "Ryzen 7 7800X3D",
+  "category": "components",
+  "manufacturer": "AMD",
+  "release_date": "",
+  "launch_price_usd": 449,
+  "image_url": "",
+  "image_license": "",
+  "summary": "The world's best gaming processor with 3D V-Cache technology.",
+  "specs": {
+    "cores": "8 Cores, 16 Threads",
+    "base_clock": "4.2GHz",
+    "boost_clock": "5.0GHz",
+    "l3_cache": "96MB",
+    "tdp": "120W",
+    "socket": "AM5"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

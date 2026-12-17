@@ -1,0 +1,20 @@
+{
+  "id": "asus-rog-thor-1200w-platinum-ii",
+  "name": "ROG Thor 1200W Platinum II",
+  "category": "components",
+  "manufacturer": "ASUS",
+  "release_date": "",
+  "launch_price_usd": 399,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Premium PSU with OLED power display and 80+ Platinum.",
+  "specs": {
+    "wattage": "1200W",
+    "efficiency": "80+ Platinum",
+    "modular": "Fully Modular",
+    "oled_display": "Real-time power monitoring",
+    "warranty": "10 years"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

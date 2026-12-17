@@ -1,0 +1,11 @@
+---
+import L from '../layouts/BaseLayout.astro';
+import {url} from '../utils/site';
+const all={401:'Sign in needed.',403:'Access denied.',408:'The request took too long.',500:'Server error.',503:'Service is not available.'};
+export function getStaticPaths() {
+  return [401, 403, 408, 500, 503].map((code) => ({ params: { code: String(code) } }));
+}
+
+const {code}=Astro.params; const text=all[code];
+---
+<L title="Error"><h1 class="hero red">{code}</h1><p>{text}</p><a href={url()}>Go home</a></L>

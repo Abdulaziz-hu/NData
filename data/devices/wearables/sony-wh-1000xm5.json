@@ -1,0 +1,20 @@
+{
+  "id": "sony-wh-1000xm5",
+  "name": "WH-1000XM5",
+  "category": "wearables",
+  "manufacturer": "Sony",
+  "release_date": "",
+  "launch_price_usd": 399,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Industry-leading noise canceling headphones with Auto NC Optimizer.",
+  "specs": {
+    "processor": "Integrated Processor V1",
+    "battery": "30 hours",
+    "drivers": "30mm carbon fiber",
+    "connectivity": "Bluetooth 5.2, Multipoint",
+    "weight": "250g"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

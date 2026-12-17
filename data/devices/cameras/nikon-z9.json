@@ -1,0 +1,20 @@
+{
+  "id": "nikon-z9",
+  "name": "Z9",
+  "category": "cameras",
+  "manufacturer": "Nikon",
+  "release_date": "",
+  "launch_price_usd": 5499,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Flagship mirrorless for professionals with 8K video.",
+  "specs": {
+    "sensor": "45.7MP Stacked CMOS",
+    "video": "8K 30p, 4K 120p",
+    "autofocus": "493-point AF system",
+    "fps": "20 fps mechanical, 120 fps electronic",
+    "buffer": "Up to 1000 RAW images"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

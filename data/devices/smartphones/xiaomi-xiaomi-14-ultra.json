@@ -1,0 +1,22 @@
+{
+  "id": "xiaomi-xiaomi-14-ultra",
+  "name": "Xiaomi 14 Ultra",
+  "category": "smartphones",
+  "manufacturer": "Xiaomi",
+  "release_date": "",
+  "launch_price_usd": 1299,
+  "image_url": "",
+  "image_license": "",
+  "summary": "Leica quad-camera system with 1-inch main sensor.",
+  "specs": {
+    "processor": "Snapdragon 8 Gen 3",
+    "ram": "16GB",
+    "storage": "512GB",
+    "display": "6.73-inch LTPO AMOLED 120Hz",
+    "camera_main": "50MP 1-inch Sony LYT-900",
+    "camera_system": "Leica Summilux Quad Camera",
+    "battery": "5300 mAh"
+  },
+  "sources": [],
+  "last_updated": "2026-12-17"
+}

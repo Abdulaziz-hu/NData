@@ -1,0 +1,15 @@
+---
+import {devices,url} from '../utils/site'; import Card from './DeviceCard.astro'; import Drawer from './Drawer.astro';
+const list=[...devices].sort((a,b)=>(b.images?.length??0)-(a.images?.length??0));
+const cats=[...new Set(devices.map(d=>d.category))].sort();
+---
+<h1 class="max-w-7xl mx-auto px-6 pt-8 text-4xl font-black">ARCHIVE</h1>
+<div class="find"><div class="max-w-7xl mx-auto"><input id="q" type="search" placeholder="SEARCH DATABASE..." aria-label="Search database"></div></div>
+<section class="px-6 py-4 border-y border-gray-300 dark:border-gray-800" style="background:var(--bg-color)"><div class="max-w-7xl mx-auto flex flex-col gap-3">
+<div class="flex flex-wrap gap-2 items-center chips">{['all',...cats].map(c=><button class:list={['btn-raw text-sm',{active:c==='all'}]} data-cat={c}>{c.toUpperCase()}</button>)}<span class="ml-auto text-xs font-mono opacity-60"><span id="n">0</span> ITEMS INDEXED</span></div>
+<div class="flex flex-wrap gap-2 items-center"><span class="text-xs font-mono opacity-40">SORT:</span>{[['price-asc','PRICE LOW'],['price-desc','PRICE HIGH'],['date-desc','NEWEST'],['date-asc','OLDEST']].map(([v,n])=><button class="btn-raw text-xs" data-sort={v}>{n}</button>)}</div></div></section>
+<div class="max-w-7xl mx-auto px-6 py-12"><div id="grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map(d=><Card d={d}/>)}</div>
+<p id="none" class="text-center font-mono opacity-60" hidden>Nothing found. Try another search.</p><div class="text-center mt-8"><button id="more" class="btn-raw">LOAD MORE</button></div>
+<p class="text-xs font-mono opacity-60 mt-8">Download all: <a href={url('api/export.json')} download>JSON</a> / <a href={url('api/export.csv')} download>CSV</a></p></div>
+<Drawer/><dialog id="cmpbox" class="m-auto p-6 max-w-3xl w-full"></dialog>
+<script src="../scripts/browser.ts"></script>
