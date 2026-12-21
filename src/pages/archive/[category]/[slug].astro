@@ -16,7 +16,7 @@ const {file,...raw}=d;
 <div class="dinfo"><p class="flex flex-wrap gap-2 items-center"><span class="bg-black text-white text-xs font-bold px-2 py-1">{d.manufacturer.toUpperCase()}</span><span class="text-xs font-mono opacity-70 uppercase">{d.category}</span></p>
 <h1 class="dtitle">{d.name}</h1><p class="lead">{d.summary}</p>
 <div class="facts"><div><span>Launch price</span>{d.launch_price_usd!=null?<b data-usd={d.launch_price_usd}>${d.launch_price_usd}</b>:<b>Not listed</b>}</div><div><span>Released</span><b>{d.release_date||'Not listed'}</b></div><div><span>Specs</span><b>{specs.length}</b></div></div>
-<div class="acts"><button class="btn-raw" data-act="save" aria-pressed="false">Bookmark</button><button class="btn-raw" data-act="link">Share</button><button class="btn-raw" data-act="json">Copy JSON</button><a class="btn-raw" href={REPO+'/edit/main'+file}>Edit on GitHub</a><a class="btn-raw" href={REPO+'/issues/new?title='+encodeURIComponent('Error: '+d.id)}>Report error</a></div></div></div>
+<div class="acts"><button class="ib act-ic" data-act="save" aria-pressed="false" title="Bookmark"><Icon n="bookmark"/><span class="sr-only" data-i18n="card.bookmark">Bookmark</span></button><button class="ib act-ic" data-act="link" title="Share" data-i18n-title="spec.share"><Icon n="share-2"/><span class="sr-only" data-i18n="spec.share">Share</span></button><button class="ib act-ic" data-act="json" title="Copy JSON" data-i18n-title="spec.copy_json"><Icon n="copy"/><span class="sr-only" data-i18n="spec.copy_json">Copy JSON</span></button><a class="btn-raw" href={REPO+'/edit/main'+file}>Edit on GitHub</a><a class="btn-raw" href={REPO+'/issues/new?title='+encodeURIComponent('Error: '+d.id)}>Report error</a></div></div></div>
 {specs.length>0&&<section><h2 class="dh">Key specs</h2><div class="tiles">{specs.slice(0,4).map(([k,v])=><div class="tile"><span>{nice(k)}</span><b>{v}</b></div>)}</div></section>}
 <section><h2 class="dh">Full specifications</h2><dl class="specs">{specs.map(([k,v])=><div><dt>{nice(k)}</dt><dd>{v}</dd></div>)}</dl></section>
 {d.diy_resources?.length>0&&<section><h2 class="dh">Repair guides</h2><ul class="plain">{d.diy_resources.map((r:any)=><li><a href={r.url} rel="noopener">{r.title}</a></li>)}</ul></section>}
@@ -25,11 +25,12 @@ const {file,...raw}=d;
 <nav class="pn" aria-label="Previous and next">{prev?<a href={link(prev)}>&larr; {prev.name}</a>:<span></span>}{next?<a href={link(next)}>{next.name} &rarr;</a>:<span></span>}</nav>
 <details class="rawj"><summary>Raw JSON</summary><pre id="raw">{JSON.stringify(raw,null,2)}</pre></details>
 <p class="text-xs font-mono opacity-70 mt-6">Last updated {d.last_updated}. Data license: ODbL 1.0.</p></div>
-<script>import {say} from '../../../scripts/ui';import {tr} from '../../../scripts/i18n';
-document.addEventListener('astro:page-load',()=>{const r=document.querySelector<HTMLElement>('.dp');if(!r)return;const m=r.querySelector<HTMLImageElement>('#gmain');
+<script>import {say} from '../../../scripts/ui';import {tr} from '../../../scripts/i18n';import {getBookmarks,toggleBookmark,subscribeBookmarks} from '../../../scripts/bookmarks';
+let ac:AbortController|undefined;
+document.addEventListener('astro:page-load',()=>{const r=document.querySelector<HTMLElement>('.dp');if(!r)return;ac?.abort();ac=new AbortController();const {signal}=ac;document.addEventListener('astro:before-swap',()=>ac?.abort(),{once:true});const m=r.querySelector<HTMLImageElement>('#gmain');
 r.querySelectorAll<HTMLButtonElement>('[data-img]').forEach(b=>b.onclick=()=>{m!.src=b.dataset.img!;r.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
-let saved:string[]=[];try{saved=JSON.parse(localStorage.saved||'[]')}catch{}const id=r.dataset.id!,bm=r.querySelector('[data-act=save]')!;const sync=()=>{const on=saved.includes(id);bm.setAttribute('aria-pressed',String(on));bm.textContent=on?'Bookmarked':'Bookmark'};sync();
+const id=r.dataset.id!,bm=r.querySelector<HTMLButtonElement>('[data-act=save]')!,bl=bm.querySelector<HTMLElement>('[data-i18n]')!;const sync=()=>{const on=getBookmarks().includes(id);bm.setAttribute('aria-pressed',String(on));bl.dataset.i18n=on?'card.bookmarked':'card.bookmark';bl.dataset.en=on?'Bookmarked':'Bookmark';bl.textContent=tr(bl.dataset.i18n,bl.dataset.en);bm.title=bl.textContent!};sync();subscribeBookmarks(sync,signal);document.addEventListener('ndata:lang',sync,{signal});
 r.onclick=e=>{const a=(e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;if(!a)return;
- if(a==='save'){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.saved=JSON.stringify(saved)}catch{}sync()}
+ if(a==='save'){toggleBookmark(id);sync()}
  if(a==='link'){if(navigator.share)navigator.share({title:document.title,url:location.href}).catch(()=>{});else navigator.clipboard?.writeText(location.href).then(()=>say(tr('card.copied','Copied')))}
  if(a==='json')navigator.clipboard?.writeText(r.querySelector('#raw')!.textContent!).then(()=>say(tr('card.copied','Copied')))}})</script></L>

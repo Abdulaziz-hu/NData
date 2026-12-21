@@ -1,8 +1,9 @@
 import {navigate} from 'astro:transitions/client';
+import xIcon from 'lucide-static/icons/x.svg?raw';
 import {load} from './data'; import {tr} from './i18n'; import {el,paint} from './ui'; import {swipeClose} from './sheet';
 const $=(s:string)=>document.querySelector(s) as any;
 function preview(d:any){const box=$('#drawer') as HTMLDialogElement;
- const close=el('button','ib','×');close.setAttribute('aria-label','Close');close.onclick=()=>box.close();
+ const close=el('button','ib ib-close ib-close-inv');close.type='button';close.setAttribute('aria-label','Close');close.innerHTML=xIcon;close.onclick=()=>box.close();
  const head=el('div','bg-red-600 text-white p-6 flex justify-between','',el('div','','',el('p','text-xs font-mono',d.category.toUpperCase()),el('h2','text-3xl',d.name)),close);
  const pics=el('div','flex gap-4 overflow-x-auto');for(const src of d.images||[]){const i=el('img','h-48');i.src=src;i.alt=d.name;pics.append(i)}
  const dl=el('dl');const row=(k:string,v:Node)=>dl.append(el('div','spec','',el('dt','opacity-70',k.replace(/_/g,' ').toUpperCase()),el('dd','','',v)));

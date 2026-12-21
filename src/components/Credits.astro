@@ -1,5 +1,5 @@
 ---
 import {CREDITS} from '../config'; import Icon from './Icon.astro';
 ---
-<dialog id="credits" aria-labelledby="ct" transition:persist="credits"><div class="flex justify-between items-center mb-4"><h2 id="ct" class="text-2xl" data-i18n="credits.title">Credits</h2><button class="ib" data-close aria-label="Close"><Icon n="x"/></button></div>
+<dialog id="credits" aria-labelledby="ct" transition:persist="credits"><div class="flex justify-between items-center mb-4"><h2 id="ct" class="text-2xl" data-i18n="credits.title">Credits</h2><button type="button" class="ib ib-close" data-close aria-label="Close"><Icon n="x"/></button></div>
 <ul class="credits">{CREDITS.map(([n,u,l])=><li><a href={u} rel="noopener">{n}</a><span class="opacity-60">{l}</span></li>)}</ul></dialog>

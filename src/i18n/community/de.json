@@ -7,7 +7,8 @@
     "api": "API",
     "currency": "WAHRUNG",
     "toggle_theme": "THEME WECHSELN",
-    "language": "SPRACHE"
+    "language": "SPRACHE",
+    "bookmarks": "LESEZEICHEN"
   },
   "hero": {
     "line1": "REIN.",
@@ -31,7 +32,8 @@
     "sort_price_asc": "PREIS: AUFST.",
     "sort_price_desc": "PREIS: ABST.",
     "sort_date_new": "NEUESTE",
-    "sort_date_old": "ALTESTE"
+    "sort_date_old": "ALTESTE",
+    "reset": "ZURUCKSETZEN"
   },
   "card": {
     "copy_specs": "KOPIEREN",
@@ -39,6 +41,10 @@
     "bookmark": "Merken",
     "bookmarked": "Gemerkt",
     "compare": "Vergleich"
+  },
+  "spec": {
+    "share": "Teilen",
+    "copy_json": "JSON kopieren"
   },
   "modal": {
     "category": "KATEGORIE",
@@ -58,8 +64,14 @@
   },
   "bookmarks": {
     "title": "LESEZEICHEN",
+    "kicker": "AUF DIESEM GERAET GESPEICHERT",
+    "empty_title": "NOCH NICHTS GESPEICHERT",
     "empty": "Noch keine Lesezeichen. Klicke auf das Lesezeichen-Symbol.",
-    "clear": "ALLE LOSCHEN",
+    "browse": "ARCHIV DURCHSUCHEN",
+    "count": "GESPEICHERT",
+    "loading": "LESEZEICHEN WERDEN GELADEN...",
+    "clear": "ALLE LOESCHEN",
+    "confirm_clear": "LOESCHEN BESTAETIGEN",
     "close": "SCHLIESSEN"
   },
   "load_more": "MEHR LADEN",
@@ -93,6 +105,25 @@
   },
   "keyboard": {
     "hint": "/ zum Suchen drucken"
+  },
+  "search": {
+    "title": "Suche",
+    "label": "Gesamte Website durchsuchen",
+    "placeholder": "Geräte, Neuigkeiten und Seiten durchsuchen...",
+    "navigate": "Navigieren",
+    "open": "Öffnen",
+    "close": "Schließen",
+    "quick": "Schnellzugriff",
+    "loading": "Suchindex wird geladen...",
+    "error": "Die Suche ist derzeit nicht verfügbar.",
+    "empty": "Keine Ergebnisse gefunden.",
+    "one": "1 Ergebnis",
+    "count": "{n} Ergebnisse",
+    "type": {
+      "device": "Gerät",
+      "news": "Neuigkeit",
+      "page": "Seite"
+    }
   },
   "x": {
     "news": "Neuigkeiten",

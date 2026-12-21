@@ -8,7 +8,7 @@
     "currency": "CURRENCY",
     "toggle_theme": "TOGGLE THEME",
     "language": "LANGUAGE",
-    "bookmarks": "SAVED",
+    "bookmarks": "BOOKMARKS",
     "compare": "COMPARE"
   },
   "hero": {
@@ -17,6 +17,46 @@
     "line3": "D A T A.",
     "description": "A free repository of technical specifications. No clutter. Just data. Accessible via our web interface or Github repository.",
     "search_placeholder": "SEARCH DATABASE..."
+  },
+  "home": {
+    "eyebrow": "OPEN TECHNICAL ARCHIVE",
+    "index_title": "INDEX SNAPSHOT",
+    "entries": "ENTRIES",
+    "categories": "CATEGORIES",
+    "makers": "MAKERS",
+    "avg_price": "AVG. LAUNCH PRICE",
+    "statistics": "STATISTICS",
+    "index_note": "Built from the data files on every publish.",
+    "categories_kicker": "01 / INDEX",
+    "categories_title": "BROWSE BY CATEGORY",
+    "categories_desc": "Launch prices, entry counts and leading makers at a glance. Pick a category to filter the archive.",
+    "launch_range": "LAUNCH RANGE",
+    "no_price": "No launch price listed yet.",
+    "top_maker": "MOST LISTED",
+    "open_category": "OPEN",
+    "featured_kicker": "02 / SELECTED",
+    "featured_title": "MOST COMPLETE RECORDS",
+    "featured_desc": "A cross-section of the best-documented devices in the archive, one from each category where possible.",
+    "view_record": "VIEW RECORD →",
+    "empty": "No devices in the archive yet.",
+    "all_entries": "ALL ENTRIES",
+    "open_kicker": "03 / OPEN DATA",
+    "open_title": "OPEN BY DEFAULT.",
+    "open_desc": "Every spec is stored as plain JSON. Download the whole archive, pull a single device, or help improve the data.",
+    "download": "DOWNLOAD",
+    "sample": "SAMPLE",
+    "explore": "EXPLORE",
+    "resource_json": "JSON EXPORT",
+    "resource_json_desc": "The complete archive in one file.",
+    "resource_csv": "CSV EXPORT",
+    "resource_csv_desc": "Every device in a spreadsheet-ready file.",
+    "resource_api": "DEVICE API",
+    "resource_api_desc": "Fetch any single record as JSON.",
+    "resource_stats": "ARCHIVE STATS",
+    "resource_stats_desc": "Coverage, prices and data quality.",
+    "contribute_note": "Missing a device or found an error?",
+    "contribute": "CONTRIBUTE ON GITHUB",
+    "license_note": "Data: ODbL 1.0 · Code: GPL-3.0 · No account, no tracking."
   },
   "filters": {
     "all": "ALL",
@@ -33,7 +73,13 @@
     "sort_price_asc": "PRICE: LOW",
     "sort_price_desc": "PRICE: HIGH",
     "sort_date_new": "NEWEST",
-    "sort_date_old": "OLDEST"
+    "sort_date_old": "OLDEST",
+    "reset": "RESET",
+    "title": "FILTERS",
+    "open": "FILTERS",
+    "category": "CATEGORY",
+    "sort": "SORT",
+    "show_results": "SHOW RESULTS"
   },
   "card": {
     "copy_specs": "COPY",
@@ -41,6 +87,10 @@
     "bookmark": "Bookmark",
     "bookmarked": "Bookmarked",
     "compare": "Compare"
+  },
+  "spec": {
+    "share": "Share",
+    "copy_json": "Copy JSON"
   },
   "modal": {
     "category": "CATEGORY",
@@ -60,8 +110,14 @@
   },
   "bookmarks": {
     "title": "BOOKMARKS",
+    "kicker": "SAVED ON THIS DEVICE",
+    "empty_title": "NOTHING SAVED YET",
     "empty": "No bookmarks yet. Click the bookmark icon on any item.",
+    "browse": "BROWSE ARCHIVE",
+    "count": "SAVED",
+    "loading": "LOADING BOOKMARKS...",
     "clear": "CLEAR ALL",
+    "confirm_clear": "CONFIRM CLEAR",
     "close": "CLOSE"
   },
   "load_more": "LOAD MORE",
@@ -95,6 +151,25 @@
   },
   "keyboard": {
     "hint": "Press / to search"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the whole site",
+    "placeholder": "Search devices, news and pages...",
+    "navigate": "Navigate",
+    "open": "Open",
+    "close": "Close",
+    "quick": "Quick links",
+    "loading": "Loading search index...",
+    "error": "Search is unavailable right now.",
+    "empty": "No results found.",
+    "one": "1 result",
+    "count": "{n} results",
+    "type": {
+      "device": "Device",
+      "news": "News",
+      "page": "Page"
+    }
   },
   "updates_page": {
     "title_line1": "P R O G R E S S",

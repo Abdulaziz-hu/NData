@@ -1,9 +1,9 @@
 ---
-import {url} from '../utils/site'; import {NAV,FOOT,REPO} from '../config'; import Combo from './Combo.astro'; import Icon from './Icon.astro';
+import {url} from '../utils/site'; import {NAV,FOOT} from '../config'; import Combo from './Combo.astro'; import Icon from './Icon.astro';
 const href=(p:string)=>/^https?:/.test(p)?p:url(p);
 ---
-<dialog id="menu" class="sheet" aria-labelledby="mt" transition:persist="menu"><div class="mh"><h2 id="mt" data-i18n="x.menu">Menu</h2><button class="ib" data-close aria-label="Close"><Icon n="x"/></button></div>
-<div class="mb"><a class="ml" data-p="stats" href={url('stats')} data-i18n="x.stats">Stats</a><a class="ml" data-p="about" href={url('about')} data-i18n="nav.about">About</a><a class="ml" href={REPO} data-i18n="footer.github">GitHub</a>
+<dialog id="menu" class="sheet" aria-labelledby="mt" transition:persist="menu"><div class="mh"><h2 id="mt" data-i18n="x.menu">Menu</h2><button type="button" class="ib ib-close" data-close aria-label="Close"><Icon n="x"/></button></div>
+<div class="mb">{NAV.map(([k,en,p])=><a class="ml" data-p={/^https?:/.test(p)?undefined:p} href={href(p)} rel={/^https?:/.test(p)?'noopener':undefined} data-i18n={k}>{en}</a>)}
 <div class="mcombos"><Combo kind="lang" id="lang-m" icon="globe"/><Combo kind="cur" id="cur-m"/></div>
 <button class="ml" data-theme data-i18n="nav.toggle_theme">Toggle theme</button><button class="btn-raw install" hidden data-i18n="x.install">INSTALL PWA</button>
 <hr>{FOOT.slice(1).flatMap(([,,l])=>l).map(([k,t,p])=><a class="ml sm" href={href(p)} data-i18n={k}>{t}</a>)}<button class="ml sm" data-open="credits" data-i18n="footer.credits">Credits</button></div></dialog>

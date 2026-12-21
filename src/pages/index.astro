@@ -1,11 +1,129 @@
 ---
-import L from '../layouts/BaseLayout.astro'; import {devices,url,asset,REPO} from '../utils/site'; import Drawer from '../components/Drawer.astro';
-const cats=[...new Set(devices.map(d=>d.category))].sort(); const feat=[...devices].sort((a,b)=>(b.images?.length??0)-(a.images?.length??0)).slice(0,4);
+import L from '../layouts/BaseLayout.astro';
+import Card from '../components/DeviceCard.astro';
+import Icon from '../components/Icon.astro';
+import Drawer from '../components/Drawer.astro';
+import '../styles/home.css';
+import {devices,url,REPO} from '../utils/site';
+
+const money=(n:number)=>new Intl.NumberFormat('en',{style:'currency',currency:'USD'}).format(n);
+const prices=devices.map(d=>d.launch_price_usd).filter((n:any):n is number=>typeof n==='number'&&Number.isFinite(n));
+const avg=prices.length?prices.reduce((a,b)=>a+b,0)/prices.length:null;
+const makers=new Set(devices.map(d=>d.manufacturer)).size;
+const globalMax=prices.length?Math.max(...prices):0;
+const labels:Record<string,string>={smartphones:'PHONES',laptops:'LAPTOPS',wearables:'AUDIO/WEAR',components:'COMPONENTS',tablets:'TABLETS',cameras:'CAMERAS',gaming:'GAMING',monitors:'MONITORS',networking:'NETWORKING'};
+const categories=[...new Set(devices.map(d=>d.category))].sort().map(name=>{
+  const items=devices.filter(d=>d.category===name);
+  const ps=items.map(d=>d.launch_price_usd).filter((n:any):n is number=>typeof n==='number'&&Number.isFinite(n));
+  const min=ps.length?Math.min(...ps):null, max=ps.length?Math.max(...ps):null;
+  const mc=new Map<string,number>(); for(const d of items)mc.set(d.manufacturer,(mc.get(d.manufacturer)??0)+1);
+  const top=[...mc].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+  return {name,label:labels[name]??name.toUpperCase(),count:items.length,min,max,top:top?.[0]??'',topCount:top?.[1]??0,from:min!=null&&globalMax?(min/globalMax)*100:0,to:max!=null&&globalMax?(max/globalMax)*100:100};
+});
+const rank=(d:any)=>Object.keys(d.specs??{}).length*10+(d.sources?.length??0)*4+(d.images?.length??0)*3;
+const ranked=[...devices].sort((a,b)=>rank(b)-rank(a)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+const selected:any[]=categories.map(c=>ranked.find(d=>d.category===c.name)).filter(Boolean);
+for(const d of ranked)if(selected.length<4&&!selected.includes(d))selected.push(d);
+const featured=selected.slice(0,Math.min(4,devices.length));
+const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
 ---
 <L title="Home" wide>
-<header class="max-w-7xl mx-auto px-6 pt-10 md:pt-24"><h1 class="text-5xl md:text-8xl font-black mb-6 leading-none">P U R E.<br><span class="text-red-600">R A W.</span><br>D A T A.</h1><p data-i18n="hero.description" class="text-lg md:text-xl max-w-2xl opacity-70">A free repository of technical specifications. No clutter. Just data.</p></header>
-<form class="find" action={url('archive')}><div class="max-w-7xl mx-auto"><input name="q" id="q" type="search" data-i18n-ph="hero.search_placeholder" placeholder="SEARCH DATABASE..." aria-label="Search database"></div></form>
-<div class="max-w-7xl mx-auto px-6 py-8">
-<p class="font-mono"><b class="text-3xl">{devices.length}</b> devices &nbsp; <b class="text-3xl">{cats.length}</b> categories &nbsp; <a class="underline" href={REPO+'/graphs/contributors'}>contributors</a> &nbsp; <a class="underline" href={url('stats')}>statistics</a></p>
-<h2 class="text-2xl mt-10 mb-4">BROWSE BY CATEGORY</h2><div class="grid gap-3 grid-cols-2 md:grid-cols-3">{cats.map(c=><a class="btn-raw flex justify-between" href={url('archive')+'?c='+c}><span>{c.toUpperCase()}</span><span>{devices.filter(d=>d.category===c).length}</span></a>)}</div>
-<h2 class="text-2xl mt-10 mb-4">FEATURED</h2><div class="grid gap-7" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))">{feat.map(d=><a data-id={d.id} class="data-card border border-gray-300 dark:border-gray-800 p-4" href={url(`archive/${d.category}/${d.id}`)}><div class="shot">{d.images?.[0]?<img loading="lazy" decoding="async" width="300" height="144" src={asset(d.images[0])} alt={d.name}/>:<span>{d.category.toUpperCase()}</span>}</div><h3 class="text-xl mt-3">{d.name}</h3><p class="text-sm opacity-60">{d.manufacturer}</p></a>)}</div></div><Drawer/></L>
+<div class="home">
+  <section class="home-hero">
+    <div class="home-wrap">
+      <div class="home-masthead">
+        <div class="home-masthead-main">
+          <p class="home-eyebrow"><span class="home-square" aria-hidden="true"></span><span data-i18n="home.eyebrow">OPEN TECHNICAL ARCHIVE</span></p>
+          <h1 class="home-title">P U R E.<br><span class="home-title-red">R A W.</span><br>D A T A.</h1>
+          <p class="home-lede" data-i18n="hero.description">A free repository of technical specifications. No clutter. Just data. Accessible via our web interface or Github repository.</p>
+        </div>
+        <aside class="home-index" aria-labelledby="home-index-title">
+          <div class="home-index-head">
+            <h2 id="home-index-title" class="home-index-title" data-i18n="home.index_title">INDEX SNAPSHOT</h2>
+            <a class="home-index-link" href={url('stats')}><span data-i18n="home.statistics">STATISTICS</span> <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="home-index-grid">
+            <div><dt data-i18n="home.entries">ENTRIES</dt><dd>{String(devices.length).padStart(2,'0')}</dd></div>
+            <div><dt data-i18n="home.categories">CATEGORIES</dt><dd>{String(categories.length).padStart(2,'0')}</dd></div>
+            <div><dt data-i18n="home.makers">MAKERS</dt><dd>{String(makers).padStart(2,'0')}</dd></div>
+            <div><dt data-i18n="home.avg_price">AVG. LAUNCH PRICE</dt><dd class="home-index-price">{avg!=null?<span data-usd={avg}>{money(avg)}</span>:<span>—</span>}</dd></div>
+          </dl>
+          <p class="home-index-note"><span class="home-pulse" aria-hidden="true"></span><span data-i18n="home.index_note">Built from the data files on every publish.</span></p>
+        </aside>
+      </div>
+    </div>
+    <form class="find home-search" action={url('archive')} role="search">
+      <div class="home-wrap home-search-in">
+        <Icon n="search" c="ic home-search-icon"/>
+        <input name="q" id="q" type="search" data-i18n-ph="hero.search_placeholder" placeholder="SEARCH DATABASE..." aria-label="Search database">
+        <kbd class="home-kbd" aria-hidden="true">/</kbd>
+      </div>
+    </form>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-cats-title">
+    <div class="home-wrap">
+      <header class="home-sec-head">
+        <div><p class="home-kicker"><span data-i18n="home.categories_kicker">01 / INDEX</span></p><h2 id="home-cats-title" data-i18n="home.categories_title">BROWSE BY CATEGORY</h2></div>
+        <p data-i18n="home.categories_desc">Launch prices, entry counts and leading makers at a glance. Pick a category to filter the archive.</p>
+      </header>
+      <nav class="home-cats" aria-label="Categories">
+        {categories.map((c,i)=>
+          <a class="home-cat" href={url('archive')+'?c='+c.name}>
+            <div class="home-cat-top"><span class="home-cat-num">{String(i+1).padStart(2,'0')}</span><span class="home-cat-count"><b>{c.count}</b> <span data-i18n="home.entries">ENTRIES</span></span></div>
+            <div class="home-cat-title-row"><h3 class="home-cat-name" data-i18n={'filters.'+c.name}>{c.label}</h3><span class="home-cat-arrow" aria-hidden="true">↗</span></div>
+            {c.min!=null&&c.max!=null?
+              <div class="home-cat-price"><div class="home-cat-price-row"><span data-i18n="home.launch_range">LAUNCH RANGE</span><span class="home-cat-prices"><span data-usd={c.min}>{money(c.min)}</span><span aria-hidden="true">–</span><span data-usd={c.max}>{money(c.max)}</span></span></div><div class="home-cat-bar" aria-hidden="true"><i style={`--from:${c.from}%;--to:${c.to}%`}></i></div></div>
+              :<p class="home-cat-price-missing" data-i18n="home.no_price">No launch price listed yet.</p>}
+            <div class="home-cat-foot"><span><span class="home-cat-foot-label" data-i18n="home.top_maker">MOST LISTED</span> <b>{c.top}</b>{c.topCount?` ×${c.topCount}`:''}</span><span class="home-cat-open"><span data-i18n="home.open_category">OPEN</span> <span aria-hidden="true">↗</span></span></div>
+          </a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="home-section home-section-alt" aria-labelledby="home-featured-title">
+    <div class="home-wrap">
+      <header class="home-sec-head">
+        <div><p class="home-kicker"><span data-i18n="home.featured_kicker">02 / SELECTED</span></p><h2 id="home-featured-title" data-i18n="home.featured_title">MOST COMPLETE RECORDS</h2></div>
+        <p data-i18n="home.featured_desc">A cross-section of the best-documented devices in the archive, one from each category where possible.</p>
+      </header>
+      {featured.length?
+        <div class="home-devices">{featured.map(d=><Card d={d} actions={false}/>)}</div>
+        :<p class="home-empty" data-i18n="home.empty">No devices in the archive yet.</p>}
+      <div class="home-more"><a class="home-text-link" href={url('archive')}><span data-i18n="home.all_entries">ALL ENTRIES</span> <span class="home-count-badge">{devices.length}</span> <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="home-open" aria-labelledby="home-open-title">
+    <div class="home-wrap">
+      <header class="home-sec-head home-open-head">
+        <div><p class="home-kicker home-kicker-light"><span data-i18n="home.open_kicker">03 / OPEN DATA</span></p><h2 id="home-open-title" data-i18n="home.open_title">OPEN BY DEFAULT.</h2></div>
+        <p data-i18n="home.open_desc">Every spec is stored as plain JSON. Download the whole archive, pull a single device, or help improve the data.</p>
+      </header>
+      <div class="home-resources">
+        <a class="home-resource" href={url('api/export.json')} download>
+          <div class="home-resource-top"><span class="home-resource-tag">JSON</span><span class="home-resource-action"><span data-i18n="home.download">DOWNLOAD</span> <span aria-hidden="true">↓</span></span></div>
+          <h3 data-i18n="home.resource_json">JSON EXPORT</h3><p data-i18n="home.resource_json_desc">The complete archive in one file.</p>
+        </a>
+        <a class="home-resource" href={url('api/export.csv')} download>
+          <div class="home-resource-top"><span class="home-resource-tag">CSV</span><span class="home-resource-action"><span data-i18n="home.download">DOWNLOAD</span> <span aria-hidden="true">↓</span></span></div>
+          <h3 data-i18n="home.resource_csv">CSV EXPORT</h3><p data-i18n="home.resource_csv_desc">Every device in a spreadsheet-ready file.</p>
+        </a>
+        <a class="home-resource" href={sampleId?url(`api/device/${sampleId}.json`):url('archive')}>
+          <div class="home-resource-top"><span class="home-resource-tag">GET</span><span class="home-resource-action"><span data-i18n="home.sample">SAMPLE</span> <span aria-hidden="true">→</span></span></div>
+          <h3 data-i18n="home.resource_api">DEVICE API</h3><p data-i18n="home.resource_api_desc">Fetch any single record as JSON.</p>
+        </a>
+        <a class="home-resource" href={url('stats')}>
+          <div class="home-resource-top"><span class="home-resource-tag">STATS</span><span class="home-resource-action"><span data-i18n="home.explore">EXPLORE</span> <span aria-hidden="true">→</span></span></div>
+          <h3 data-i18n="home.resource_stats">ARCHIVE STATS</h3><p data-i18n="home.resource_stats_desc">Coverage, prices and data quality.</p>
+        </a>
+      </div>
+      <div class="home-contrib">
+        <p><span data-i18n="home.contribute_note">Missing a device or found an error?</span> <a class="home-contrib-link" href={REPO+'/blob/main/CONTRIBUTING.md'} rel="noopener"><span data-i18n="home.contribute">CONTRIBUTE ON GITHUB</span> <span aria-hidden="true">↗</span></a></p>
+        <p class="home-license" data-i18n="home.license_note">Data: ODbL 1.0 · Code: GPL-3.0 · No account, no tracking.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<Drawer/>
+</L>

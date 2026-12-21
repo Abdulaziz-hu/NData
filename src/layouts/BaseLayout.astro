@@ -2,7 +2,7 @@
 import {ClientRouter} from 'astro:transitions';
 import '@fontsource/inter/latin-400.css'; import '@fontsource/inter/latin-600.css'; import '@fontsource/inter/latin-900.css'; import '@fontsource/dotgothic16/latin-400.css';
 import '../styles/tw.css'; import '../styles/style.css'; import '../styles/extra.css';
-import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import LocalNote from '../components/LocalNote.astro'; import Menu from '../components/Menu.astro'; import Credits from '../components/Credits.astro'; import Icon from '../components/Icon.astro';
+import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import LocalNote from '../components/LocalNote.astro'; import Menu from '../components/Menu.astro'; import Credits from '../components/Credits.astro'; import Icon from '../components/Icon.astro'; import Search from '../components/Search.astro';
 import {url} from '../utils/site'; import {TABS} from '../config';
 const {title,wide}=Astro.props;
 ---
@@ -12,5 +12,5 @@ const {title,wide}=Astro.props;
 <body data-base={url()} data-riyal={url('assets/logos/Saudi_Riyal_Symbol.svg')}><div id="ts" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i18n="x.skip">Skip to content</a><Header/><main id="main" tabindex="-1" class={wide?'':'doc'}><slot/></main><Footer/>
 <nav class="tabs" aria-label="App" transition:persist="tabs">{TABS.map(([k,en,p,i])=><a data-p={p} href={url(p)}><Icon n={i}/><span data-i18n={k}>{en}</span></a>)}<button data-open="menu" aria-haspopup="dialog"><Icon n="menu"/><span data-i18n="x.menu">Menu</span></button></nav>
-<LocalNote/><Menu/><Credits/><button id="top" aria-label="Back to top" hidden transition:persist="top"><Icon n="arrow-up"/></button><div id="toast" role="status" aria-live="polite" transition:persist="toast"></div>
+<LocalNote/><Menu/><Credits/><Search/><button id="top" aria-label="Back to top" hidden transition:persist="top"><Icon n="arrow-up"/></button><div id="toast" role="status" aria-live="polite" transition:persist="toast"></div>
 <script src="../scripts/app.ts"></script></body></html>

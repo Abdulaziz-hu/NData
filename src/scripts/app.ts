@@ -3,6 +3,7 @@ import {LANGS} from '../config';
 import {setLang,apply,lang,tr} from './i18n';
 import {say,paint,cur,currencies} from './ui';
 import {swipeClose} from './sheet';
+import {getBookmarks,subscribeBookmarks} from './bookmarks';
 const $=(s:string,r:ParentNode=document)=>r.querySelector(s) as any,$$=(s:string)=>[...document.querySelectorAll<HTMLElement>(s)];
 const root=document.documentElement,base=document.body.dataset.base!;
 const store=(k:string,v?:string)=>{try{if(v!==undefined)localStorage[k]=v;return localStorage[k]}catch{}};
@@ -26,7 +27,10 @@ function combo(el:HTMLElement,opts:Opt[],get:()=>string,pick:(v:string)=>void){
 const names=(c:string,loc:string)=>{try{return new Intl.DisplayNames([loc],{type:'language'}).of(c)||c}catch{return c}};
 const cn=new Intl.DisplayNames(['en'],{type:'currency'});
 const labels=()=>{$$('.combo[data-kind=lang] .lb').forEach(e=>e.textContent=lang().toUpperCase());$$('.combo[data-kind=cur] .lb').forEach(e=>e.textContent=cur())};
-async function chooseLang(v:string){await setLang(v);applyRoot();labels()}
+const syncBookmarkHeader=()=>{const link=$('#bookmarks-link');if(!link)return;const n=getBookmarks().length,badge=$('#bookmark-count');if(badge){badge.textContent=n>99?'99+':String(n);badge.hidden=!n}const label=tr('nav.bookmarks','BOOKMARKS');link.setAttribute('aria-label',n?`${label} (${n})`:label)};
+let bookmarkHeaderBound=false;
+const bindBookmarkHeader=()=>{syncBookmarkHeader();if(bookmarkHeaderBound)return;bookmarkHeaderBound=true;subscribeBookmarks(syncBookmarkHeader)};
+async function chooseLang(v:string){await setLang(v);applyRoot();labels();syncBookmarkHeader()}
 $$('.combo').forEach(el=>{if(el.dataset.kind==='lang')combo(el,LANGS.map(c=>({v:c,t:names(c,c),s:names(c,'en')})),lang,chooseLang);
  else combo(el,currencies().map(c=>({v:c,t:`${c}  ${(()=>{try{return cn.of(c)}catch{return''}})()}`,s:c})),cur,v=>{store('cur',v);labels();paint()})});
 // Buttons and dialogs
@@ -36,8 +40,7 @@ document.addEventListener('click',e=>{const t=e.target as HTMLElement;
  if(b.dataset.theme!==undefined){store('theme',root.classList.contains('dark-mode')?'light':'dark');applyRoot()}
  const o=b.dataset.open;if(o){const m=$('#menu') as HTMLDialogElement;if(o==='credits'&&m.open)m.close();($('#'+o) as HTMLDialogElement).showModal()}
  if(b.hasAttribute('data-close'))(b.closest('dialog') as HTMLDialogElement).close();
- if(b.matches('#menu a'))($('#menu') as HTMLDialogElement).close();
- if(b.id==='saved'){if($('#grid'))document.dispatchEvent(new CustomEvent('ndata:saved'));else navigate(base+'archive/?saved=1')}});
+ if(b.matches('#menu a'))($('#menu') as HTMLDialogElement).close()});
 swipeClose($('#menu'));
 // Small notice about local settings. It never covers content.
 const ln=$('#ln');if(!store('ack'))setTimeout(()=>ln.hidden=false,1500);ln.querySelector('button').onclick=()=>{store('ack','1');ln.hidden=true};
@@ -62,6 +65,7 @@ function init(){const rel=location.pathname.slice(base.length).replace(/index\.h
  $$('[data-p]').forEach(a=>{const p=a.dataset.p!,on=p===''?rel==='':rel.startsWith(p);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const h=$('.hdr').offsetHeight;root.style.setProperty('--head',h+'px');
  io?.disconnect();const f=$('.find');if(f){const s=document.createElement('div');s.className='fs';f.before(s);io=new IntersectionObserver(([e])=>f.classList.toggle('small',!e.isIntersecting&&e.boundingClientRect.top<h),{rootMargin:`-${h}px 0px 0px 0px`});io.observe(s)}
+ bindBookmarkHeader();
  apply();paint();labels();$('#main').focus({preventScroll:true})}
 document.addEventListener('astro:after-swap',applyRoot);
 document.addEventListener('astro:page-load',init);
