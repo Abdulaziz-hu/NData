@@ -185,9 +185,12 @@ code:hover {
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
 }
 
-.data-card:hover::before {
+.data-card:hover::before,
+.data-card:focus-within::before {
     transform: scaleX(1);
 }
 

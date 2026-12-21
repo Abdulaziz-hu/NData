@@ -1,46 +1,16 @@
 ---
-import '@fontsource/inter/latin-400.css'; import '@fontsource/inter/latin-600.css'; import '@fontsource/inter/latin-900.css'; import '@fontsource/dotgothic16/latin-400.css'; import '../styles/tw.css'; import '../styles/style.css'; import '../styles/extra.css';
-import {url,REPO} from '../utils/site'; import rates from '../utils/rates.json';
-const {title,wide,tools}=Astro.props; const path=Astro.url.pathname;
+import {ClientRouter} from 'astro:transitions';
+import '@fontsource/inter/latin-400.css'; import '@fontsource/inter/latin-600.css'; import '@fontsource/inter/latin-900.css'; import '@fontsource/dotgothic16/latin-400.css';
+import '../styles/tw.css'; import '../styles/style.css'; import '../styles/extra.css';
+import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import LocalNote from '../components/LocalNote.astro'; import Menu from '../components/Menu.astro'; import Credits from '../components/Credits.astro'; import Icon from '../components/Icon.astro'; import Search from '../components/Search.astro';
+import {url} from '../utils/site'; import {TABS} from '../config';
+const {title,wide}=Astro.props;
 ---
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href={url('manifest.webmanifest')}><meta name="theme-color" content="#d71920"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href={url('icons/180.png')}><title>{title} | NData</title>
-<link rel="icon" href={url('assets/logos/ndata_logo.svg')}>
-<script is:inline>try{if(localStorage.theme==='dark')document.documentElement.classList.add('dark-mode')}catch{}</script></head><body>
-<header class="sticky top-0 z-50 glass-panel px-4 sm:px-6 py-4 flex flex-wrap gap-3 justify-between items-center">
-<a href={url()} class="flex items-center gap-3"><span class="w-8 h-8 bg-red-600 rounded-full"></span><span class="text-2xl brand-font font-bold tracking-tighter">N(DATA)</span></a>
-<nav class="flex flex-wrap items-center gap-5" aria-label="Main">{[['HOME',''],['NEWS','news'],['ARCHIVE','archive'],['ABOUT','about']].map(([n,p])=><a class="navl" href={url(p)} aria-current={(p?path.includes('/'+p):path===url())?'page':undefined}>{n}</a>)}<a class="navl" href={REPO}>GITHUB</a>
-<button id="saved" class="p-2" title="Bookmarks" aria-label="Show bookmarks" aria-pressed="false" hidden={!tools}><i data-lucide="bookmark" class="w-5 h-5"></i></button><button id="compare" class="p-2 flex" title="Compare" aria-label="Compare" hidden={!tools}><i data-lucide="chart-no-axes-column" class="w-5 h-5"></i><span id="cn" class="text-xs"></span></button>
-<select id="cur" class="font-mono text-sm" aria-label="Currency"></select><span class="flex items-center gap-1 text-xs font-mono"><i data-lucide="globe" class="w-4 h-4"></i>EN</span><button id="install" class="btn-raw text-xs" hidden>INSTALL</button><button id="theme" class="p-2" aria-label="Toggle theme"><i data-lucide="moon" class="w-5 h-5"></i></button></nav></header>
-<main class={wide?'':'doc'}><slot/></main>
-<footer class="border-t border-gray-300 dark:border-gray-800 px-6 py-12"><div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-10">
-<div class="max-w-xs"><p class="flex items-center gap-3 brand-font text-2xl"><span class="w-8 h-8 bg-red-600 rounded-full"></span>N(DATA)</p><p class="text-sm opacity-50 mt-3">Open source tech specification database. Designed for transparency. Built for speed. Website design inspired by <a class="underline" href="https://nothing.tech">Nothing</a>.</p></div>
-<div class="flex flex-wrap gap-14 font-mono text-sm">{[['PROJECT',[['GitHub',REPO],['News',url('news')],['Archive',url('archive')],['Contribute',REPO+'/blob/main/CONTRIBUTING.md']]],['LEGAL',[['Privacy',url('privacy')],['Terms of Service',url('terms-of-service')],['License',url('license')]]],['OTHER',[['Report',REPO+'/issues'],['Disclaimers',url('disclaimers')]]]].map(([h,l])=><div class="flex flex-col gap-2"><span class="opacity-40">{h}</span>{l.map(([n,u])=><a href={u}>{n}</a>)}{h==='OTHER'&&<button id="cr" class="text-left">Credits</button>}</div>)}</div></div></footer>
-<nav class="tabs" aria-label="App">{[['Home','','house'],['Archive','archive','database'],['News','news','newspaper'],['About','about','info']].map(([n,p,i])=><a href={url(p)} aria-current={(p?path.includes('/'+p):path===url())?'page':undefined}><i data-lucide={i}></i>{n}</a>)}</nav>
-<button id="top" aria-label="Back to top" hidden><i data-lucide="arrow-up"></i></button>
-<dialog id="credits"><h2>Credits</h2><ul><li><a href="https://tailwindcss.com">Tailwind CSS</a> (MIT)</li><li><a href="https://lucide.dev">Lucide icons</a> (ISC)</li><li><a href="https://astro.build">Astro</a> (MIT)</li><li><a href="https://ajv.js.org">Ajv and ajv-formats</a> (MIT)</li><li><a href="https://fonts.google.com/specimen/Inter">Inter</a> (OFL 1.1)</li><li><a href="https://fonts.google.com/specimen/DotGothic16">DotGothic16</a> (OFL 1.1)</li><li><a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></li></ul><form method="dialog"><button class="btn-raw">Close</button></form></dialog>
-<script define:vars={{rates,riyal:url('assets/logos/Saudi_Riyal_Symbol.svg')}}>
-const $=s=>document.querySelector(s),sel=$('#cur');let cur='USD';try{cur=localStorage.cur||cur}catch{}
-const names=new Intl.DisplayNames(['en'],{type:'currency'});
-for(const c of Intl.supportedValuesOf('currency'))if(rates[c])sel.add(new Option(c,c));
-sel.value=rates[cur]?cur:'USD';
-const paint=()=>document.querySelectorAll('[data-usd]').forEach(e=>{const c=sel.value,v=e.dataset.usd*rates[c];
- if(c==='SAR'){const i=new Image();i.src=riyal;i.alt='SAR ';i.className='riyal';e.replaceChildren(i,v.toLocaleString('en',{maximumFractionDigits:2}))}else e.textContent=new Intl.NumberFormat('en',{style:'currency',currency:c}).format(v)});
-sel.onchange=()=>{try{localStorage.cur=sel.value}catch{};paint()};paint();
-$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark-mode');try{localStorage.theme=d?'dark':'light'}catch{}};
-$('#cr').onclick=()=>$('#credits').showModal();
-</script><script>import {createIcons,Moon,Globe,Bookmark,ChartNoAxesColumn,Search,Copy,House,Database,Newspaper,Info,ArrowUp} from 'lucide';createIcons({icons:{Moon,Globe,Bookmark,ChartNoAxesColumn,Search,Copy,House,Database,Newspaper,Info,ArrowUp}});</script><script is:inline define:vars={{sw:url('sw.js'),prod:import.meta.env.PROD}}>
-const top_=document.querySelector('#top'),find=document.querySelector('.find');top_.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-const scroll=()=>{top_.hidden=scrollY<400;if(find){if(scrollY>260)find.classList.add('small');else if(scrollY<120)find.classList.remove('small')}};addEventListener('scroll',scroll,{passive:true});scroll();
-const head=document.querySelector('body>header'),size=()=>document.documentElement.style.setProperty('--head',head.offsetHeight+'px');new ResizeObserver(size).observe(head);
-if(prod&&'serviceWorker' in navigator)navigator.serviceWorker.register(sw);
-const btn=document.querySelector('#install'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;let ask;btn.hidden=!ios;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;btn.hidden=false});
-btn.onclick=async()=>{if(ask){await ask.prompt();ask=null;btn.hidden=true}else{btn.textContent='TAP SHARE, THEN ADD TO HOME SCREEN'}};
-addEventListener('appinstalled',()=>btn.hidden=true);
-</script><script>
-// Swipe left or right to move between tabs on phones.
-const tabs=[...document.querySelectorAll<HTMLAnchorElement>('.tabs a')];let x=0,y=0,ok=false;
-addEventListener('touchstart',e=>{const p=e.touches[0];x=p.clientX;y=p.clientY;ok=e.touches.length===1&&x>30&&x<innerWidth-30&&!(e.target as Element).closest('dialog,input,select,pre,.chips,.overflow-x-auto')},{passive:true});
-addEventListener('touchend',e=>{const p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;if(!ok||innerWidth>767||Math.abs(dx)<90||Math.abs(dy)>50)return;
-const i=tabs.findIndex(a=>a.hasAttribute('aria-current')),next=i<0?null:tabs[i+(dx<0?1:-1)];if(next)location.href=next.href},{passive:true});
-</script></body></html>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title} | NData</title>
+<link rel="icon" href={url('assets/logos/ndata_logo.svg')}><link rel="manifest" href={url('manifest.webmanifest')}><meta name="theme-color" content="#d71920"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href={url('icons/180.png')}>
+<script is:inline>try{var h=document.documentElement,t=localStorage.theme,l=localStorage.lang;if(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)h.classList.add('dark-mode');if(l){h.lang=l;if(l==='ar')h.dir='rtl'}}catch(e){}</script><ClientRouter/></head>
+<body data-base={url()} data-riyal={url('assets/logos/Saudi_Riyal_Symbol.svg')}><div id="ts" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="x.skip">Skip to content</a><Header/><main id="main" tabindex="-1" class={wide?'':'doc'}><slot/></main><Footer/>
+<nav class="tabs" aria-label="App" transition:persist="tabs">{TABS.map(([k,en,p,i])=><a data-p={p} href={url(p)}><Icon n={i}/><span data-i18n={k}>{en}</span></a>)}<button data-open="menu" aria-haspopup="dialog"><Icon n="menu"/><span data-i18n="x.menu">Menu</span></button></nav>
+<LocalNote/><Menu/><Credits/><Search/><button id="top" aria-label="Back to top" hidden transition:persist="top"><Icon n="arrow-up"/></button><div id="toast" role="status" aria-live="polite" transition:persist="toast"></div>
+<script src="../scripts/app.ts"></script></body></html>

@@ -1,0 +1,17 @@
+---
+import L from '../layouts/BaseLayout.astro'; import Bars from '../components/Bars.astro'; import {devices} from '../utils/site';
+const by=(f:(d:any)=>string)=>{const m=new Map<string,number>();for(const d of devices){const k=f(d);if(k)m.set(k,(m.get(k)||0)+1)}return [...m]};
+const cats=by(d=>d.category).sort((a,b)=>b[1]-a[1]),brands=by(d=>d.manufacturer).sort((a,b)=>b[1]-a[1]).slice(0,10),years=by(d=>d.release_date.slice(0,4)).sort((a,b)=>a[0].localeCompare(b[0]));
+const priced=devices.filter(d=>d.launch_price_usd!=null);
+const buckets=[['Under $100',0,100],['$100 to $299',100,300],['$300 to $699',300,700],['$700 to $1,499',700,1500],['$1,500 and up',1500,1e9]].map(([n,a,b]:any)=>[n,priced.filter(d=>d.launch_price_usd>=a&&d.launch_price_usd<b).length]);
+const avg=cats.map(([c])=>{const p=priced.filter(d=>d.category===c);return [c,p.length?Math.round(p.reduce((s,d)=>s+d.launch_price_usd,0)/p.length):0]});
+const pct=(n:number)=>devices.length?Math.round(n/devices.length*100):0;
+const quality=[['Has a photo',pct(devices.filter(d=>d.images?.length).length)],['Has a price',pct(priced.length)],['Has a release date',pct(devices.filter(d=>d.release_date).length)],['Has sources',pct(devices.filter(d=>d.sources?.length).length)]];
+const top=[...priced].sort((a,b)=>b.launch_price_usd-a.launch_price_usd).slice(0,5).map(d=>[d.name,Math.round(d.launch_price_usd)]);
+---
+<L title="Statistics" wide><div class="dp"><h1 class="dtitle" data-i18n="x.stats">Statistics</h1><p class="lead">A live look at what is in the archive. These numbers are built from the data files every time the site is published.</p>
+<div class="tiles"><div class="tile"><span>Devices</span><b>{devices.length}</b></div><div class="tile"><span>Categories</span><b>{cats.length}</b></div><div class="tile"><span>Manufacturers</span><b>{new Set(devices.map(d=>d.manufacturer)).size}</b></div><div class="tile"><span>Average launch price (USD)</span><b>${priced.length?Math.round(priced.reduce((s,d)=>s+d.launch_price_usd,0)/priced.length):0}</b></div></div>
+<div class="sgrid"><section><h2 class="dh">Devices per category</h2><Bars rows={cats}/></section><section><h2 class="dh">Top manufacturers</h2><Bars rows={brands}/></section>
+<section><h2 class="dh">Launch price ranges</h2><Bars rows={buckets}/></section><section><h2 class="dh">Average price by category (USD)</h2><Bars rows={avg} pre="$"/></section>
+<section><h2 class="dh">Most expensive at launch (USD)</h2><Bars rows={top} pre="$"/></section><section><h2 class="dh">Releases by year</h2>{years.length?<Bars rows={years}/>:<p class="opacity-70">No release dates in the data yet. Add a release_date to a device file and it will show here.</p>}</section>
+<section><h2 class="dh">Data quality</h2><p class="opacity-70 mb-3">How complete the entries are. Help us improve these on GitHub.</p><Bars rows={quality} suf="%"/></section></div></div></L>

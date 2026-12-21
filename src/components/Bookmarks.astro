@@ -1,0 +1,17 @@
+---
+import {devices,url} from '../utils/site'; import Card from './DeviceCard.astro'; import Icon from './Icon.astro';
+const list=[...devices].sort((a,b)=>a.name.localeCompare(b.name));
+---
+<section class="bm-page" data-bookmarks-page>
+<header class="max-w-7xl mx-auto px-6 pt-8">
+<p class="bm-kicker" data-i18n="bookmarks.kicker">SAVED ON THIS DEVICE</p>
+<div class="bm-top"><h1 data-i18n="bookmarks.title">BOOKMARKS</h1><div class="bm-meta"><p class="bm-total" aria-live="polite"><strong data-bm-count>0</strong> <span data-i18n="bookmarks.count">SAVED</span></p><button type="button" class="btn-raw bm-clear" data-bm-clear data-i18n="bookmarks.clear" hidden>CLEAR ALL</button></div></div>
+</header>
+<div class="max-w-7xl mx-auto px-6 py-8">
+<p id="bm-loading" class="bm-loading" role="status" data-i18n="bookmarks.loading">LOADING BOOKMARKS...</p>
+<div id="bm-grid" class="grid gap-7" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))" hidden></div>
+<div id="bm-empty" class="bm-empty" hidden><Icon n="bookmark"/><h2 id="bm-empty-title" tabindex="-1" data-i18n="bookmarks.empty_title">NOTHING SAVED YET</h2><p data-i18n="bookmarks.empty">No bookmarks yet. Click the bookmark icon on any item.</p><a class="btn-raw active" href={url('archive')} data-i18n="bookmarks.browse">BROWSE ARCHIVE</a></div>
+</div>
+{list.map(d=><template data-bm-template data-id={d.id}><Card d={d} actions={['copy','save']}/></template>)}
+</section>
+<script src="../scripts/bookmarks-page.ts"></script>

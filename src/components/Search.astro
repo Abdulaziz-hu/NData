@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import '../styles/search.css';
+---
+<dialog id="search" class="search-dialog" aria-labelledby="search-label" transition:persist="search">
+<h2 id="search-label" class="sr-only" data-i18n="search.title">Search</h2>
+<div class="search-panel">
+<div class="search-head">
+<Icon n="search" c="ic search-icon"/>
+<input id="search-input" type="search" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" aria-labelledby="search-label" autocomplete="off" spellcheck="false" data-i18n-ph="search.placeholder" placeholder="Search devices, news and pages..." data-i18n-aria="search.label" aria-label="Search the whole site">
+<kbd class="search-kbd" aria-hidden="true">ESC</kbd>
+<button type="button" class="ib ib-close" data-close aria-label="Close"><Icon n="x"/></button>
+</div>
+<div class="search-body">
+<p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+<ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+</div>
+<div class="search-foot">
+<span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="search.navigate">Navigate</span></span>
+<span><kbd>↵</kbd> <span data-i18n="search.open">Open</span></span>
+<span><kbd>ESC</kbd> <span data-i18n="search.close">Close</span></span>
+</div>
+</div>
+</dialog>
+<script src="../scripts/search.ts"></script>

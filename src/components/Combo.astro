@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro'; import {REPO} from '../config';
+const {kind,id,icon}=Astro.props;
+---
+<div class="combo" id={id} data-kind={kind}><button type="button" class="cb" aria-haspopup="listbox" aria-expanded="false" aria-label={kind==='lang'?'Language':'Currency'}>{icon&&<Icon n={icon} c="ic4"/>}<span class="lb">{kind==='lang'?'EN':'USD'}</span><Icon n="chevron-down" c="ic4"/></button>
+<div class="cp" hidden><input type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls={id+'-l'} data-i18n-ph={kind==='lang'?'x.lsearch':'x.csearch'} placeholder={kind==='lang'?'Search languages':'Search currencies'}><p class="note" hidden={kind!=='cur'}>Rates are approximate.</p><ul role="listbox" id={id+'-l'}></ul>
+{kind==='lang'&&<p class="note"><span data-i18n="x.disc">Translations are made by AI and may contain mistakes. Please help us translate the website into your native language.</span> <a href={REPO+'/blob/main/CONTRIBUTING.md'} data-i18n="x.help">Help translate</a></p>}</div></div>
