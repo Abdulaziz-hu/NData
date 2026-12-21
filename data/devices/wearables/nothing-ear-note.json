@@ -1,0 +1,30 @@
+{
+  "id": "nothing-ear-note",
+  "name": "Nothing Ear Note",
+  "category": "wearables",
+  "manufacturer": "Nothing",
+  "release_date": "Dec 8, 2026",
+  "launch_price_usd": 292.72,
+  "images": [
+  "assets/devices/wearables/nothing/nothing-ear-note-1.avif",
+  "assets/devices/wearables/nothing/nothing-ear-note-2.avif",
+  "assets/devices/wearables/nothing/nothing-ear-note-3.avif"
+  ],
+  "image_license": "Official product images © Nothing Technology",
+  "summary": "Nothing's best in-ear audio meets their first AI notetaker. Built with the Essential app to handle the details, it comes wrapped in a brutalist design that looks better than the rest.",
+  "specs": {
+    "drivers": "11 mm dynamic driver + 4 mm armature",
+    "anc": "Adaptive Active Noise Cancellation up to 45 dB",
+    "battery": "Up to 24 hours total, 10 hours playback from a 10-minute charge",
+    "connectivity": "Bluetooth 5.4, Dual Device Connections, Google Fast Pair, Microsoft Swift Pair",
+    "audio": "Hi-Res Audio, Spatial Audio, Advanced EQ, Personal Sound Profiles",
+    "microphones": "Super Mic (up to 16 ft), dual-mic system, Clear Voice Technology",
+    "compatibility": "iOS, Android, Mac, Web (Essential app)",
+    "features": "AI notetaker, RECORD & TALK buttons, transcription in 90+ languages, ElevenLabs integration",
+    "connector": "USB-C"
+  },
+  "sources": [
+    "https://www.nothing.tech/products/ear-note"
+  ],
+  "last_updated": "2026-12-21"
+}
