@@ -1,7 +1,9 @@
 ---
 import L from '../layouts/BaseLayout.astro'; import {getCollection,render} from 'astro:content';
 const posts=await Promise.all((await getCollection('news')).sort((a,b)=>+b.data.date-+a.data.date).map(async p=>({...p.data,Content:(await render(p)).Content})));
+const tags=[...new Set(posts.map(p=>p.tag))];
 ---
-<L title="News"><h1>News</h1>{posts.length===0?<p>No news yet. Check back later.</p>:<><div class="flex gap-2 mb-6"><input id="nq" type="search" placeholder="Search news" aria-label="Search news" class="border p-2 grow"><select id="nt" aria-label="Tag"><option value="">All</option>{[...new Set(posts.map(p=>p.tag))].map(t=><option>{t}</option>)}</select></div>
-{posts.map(({Content,...p})=><article data-tag={p.tag} class="border-b py-4"><h2>{p.title}</h2><p class="text-xs font-mono opacity-60">{p.date.toISOString().slice(0,10)} / {p.tag}</p><p>{p.summary}</p><details><summary>Read more</summary><Content/></details></article>)}</>}
-<script>const q=document.querySelector<HTMLInputElement>('#nq'),t=document.querySelector<HTMLSelectElement>('#nt');const run=()=>document.querySelectorAll<HTMLElement>('article[data-tag]').forEach(a=>a.hidden=!(a.textContent!.toLowerCase().includes(q!.value.toLowerCase())&&(!t!.value||a.dataset.tag===t!.value)));if(q&&t){q.oninput=run;t.onchange=run}</script></L>
+<L title="News"><h1 data-i18n="x.news">News</h1>{posts.length===0?<p>No news yet. Check back later.</p>:<><div class="flex flex-wrap gap-2 mb-6 chips"><input id="nq" type="search" placeholder="Search" aria-label="Search news" class="border p-2 grow"><button class="btn-raw active" data-tag="">All</button>{tags.map(t=><button class="btn-raw" data-tag={t}>{t}</button>)}</div>
+{posts.map(({Content,...p})=><article data-tag={p.tag} class="border-b py-4"><h2>{p.title}</h2><p class="text-xs font-mono opacity-70">{p.date.toISOString().slice(0,10)} / {p.tag}</p><p>{p.summary}</p><details><summary>Read more</summary><Content/></details></article>)}</>}
+<script>document.addEventListener('astro:page-load',()=>{const q=document.querySelector<HTMLInputElement>('#nq');if(!q)return;let tag='';const run=()=>document.querySelectorAll<HTMLElement>('article[data-tag]').forEach(a=>a.hidden=!(a.textContent!.toLowerCase().includes(q.value.toLowerCase())&&(!tag||a.dataset.tag===tag)));
+q.oninput=run;document.querySelectorAll<HTMLElement>('[data-tag]:not(article)').forEach(b=>b.onclick=()=>{tag=b.dataset.tag!;document.querySelectorAll('[data-tag]:not(article)').forEach(x=>x.classList.toggle('active',x===b));run()})})</script></L>

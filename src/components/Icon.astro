@@ -1,0 +1,20 @@
+---
+import i0 from 'lucide-static/icons/bookmark.svg?raw';
+import i1 from 'lucide-static/icons/chart-no-axes-column.svg?raw';
+import i2 from 'lucide-static/icons/globe.svg?raw';
+import i3 from 'lucide-static/icons/moon.svg?raw';
+import i4 from 'lucide-static/icons/search.svg?raw';
+import i5 from 'lucide-static/icons/copy.svg?raw';
+import i6 from 'lucide-static/icons/house.svg?raw';
+import i7 from 'lucide-static/icons/database.svg?raw';
+import i8 from 'lucide-static/icons/newspaper.svg?raw';
+import i9 from 'lucide-static/icons/info.svg?raw';
+import i10 from 'lucide-static/icons/arrow-up.svg?raw';
+import i11 from 'lucide-static/icons/menu.svg?raw';
+import i12 from 'lucide-static/icons/x.svg?raw';
+import i13 from 'lucide-static/icons/chevron-down.svg?raw';
+import i14 from 'lucide-static/icons/download.svg?raw';
+const I:Record<string,string>={'bookmark':i0,'chart-no-axes-column':i1,'globe':i2,'moon':i3,'search':i4,'copy':i5,'house':i6,'database':i7,'newspaper':i8,'info':i9,'arrow-up':i10,'menu':i11,'x':i12,'chevron-down':i13,'download':i14};
+const {n,c='ic'}=Astro.props;
+---
+<span class={c} aria-hidden="true" set:html={I[n]}></span>

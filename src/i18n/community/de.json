@@ -93,5 +93,26 @@
   },
   "keyboard": {
     "hint": "/ zum Suchen drucken"
+  },
+  "x": {
+    "news": "Neuigkeiten",
+    "archive": "Archiv",
+    "menu": "Menü",
+    "install": "PWA INSTALLIEREN",
+    "lsearch": "Sprache suchen",
+    "csearch": "Währung suchen",
+    "none": "Keine Treffer",
+    "disc": "Die Übersetzungen stammen von einer KI und können Fehler enthalten. Hilf uns, die Website in deine Muttersprache zu übersetzen.",
+    "help": "Beim Übersetzen helfen",
+    "quick": "Kurzdaten",
+    "full": "Alle Daten ansehen",
+    "skip": "Zum Inhalt springen",
+    "top": "Nach oben",
+    "ios": "Tippe auf Teilen und dann auf Zum Home-Bildschirm.",
+    "license": "Lizenz",
+    "note": "Wir speichern einige kleine Einstellungen auf deinem Gerät (Design, Sprache, Lesezeichen). Kein Tracking, keine Werbung, kein Konto.",
+    "ok": "OK",
+    "more": "Mehr erfahren",
+    "stats": "Statistiken"
   }
 }

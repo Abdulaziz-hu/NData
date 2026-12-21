@@ -1,0 +1,8 @@
+---
+import {url} from '../utils/site'; import {FOOT} from '../config';
+const href=(p:string)=>/^https?:/.test(p)?p:url(p);
+---
+<footer transition:persist="footer" class="ftr"><div class="fin">
+<div class="fabout"><p class="logo"><span class="dot"></span><span class="brand-font">N(DATA)</span></p><p class="text-sm opacity-60 mt-3" data-i18n="footer.description">Open source tech specification database. Designed for transparency. Built for speed.</p></div>
+<div class="fcols">{FOOT.map(([hk,h,links],i)=><div class="fcol"><span class="opacity-60" data-i18n={hk}>{h}</span>{links.map(([k,t,p])=><a href={href(p)} data-i18n={k}>{t}</a>)}
+{i===2&&<><button data-open="credits" data-i18n="footer.credits">Credits</button><button class="install" hidden data-i18n="x.install">INSTALL PWA</button></>}</div>)}</div></div></footer>

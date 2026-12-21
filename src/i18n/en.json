@@ -123,5 +123,26 @@
     "journey_title": "Our Journey",
     "progress_title": "Our Progress",
     "progress_text": "Get the latest news and see website/data progress by visiting our Updates page or our Github page."
+  },
+  "x": {
+    "news": "News",
+    "archive": "Archive",
+    "menu": "Menu",
+    "install": "INSTALL PWA",
+    "lsearch": "Search languages",
+    "csearch": "Search currencies",
+    "none": "No match",
+    "disc": "Translations are made by AI and may contain mistakes. Please help us translate the website into your native language.",
+    "help": "Help translate",
+    "quick": "Quick specs",
+    "full": "View full specs",
+    "skip": "Skip to content",
+    "top": "Back to top",
+    "ios": "Tap Share, then Add to Home Screen.",
+    "license": "License",
+    "note": "We keep a few small settings on your device (theme, language, bookmarks). No trackers, no ads, no account.",
+    "ok": "OK",
+    "more": "Learn more",
+    "stats": "Stats"
   }
 }

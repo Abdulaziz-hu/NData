@@ -1,9 +1,9 @@
 ---
-import {url,asset} from '../utils/site'; const {d}=Astro.props;
+import {url,asset} from '../utils/site'; import Icon from './Icon.astro'; const {d}=Astro.props;
 ---
-<article class="data-card border border-gray-300 dark:border-gray-800 p-6 flex flex-col cursor-pointer" data-id={d.id} data-t={`${d.name} ${d.manufacturer}`.toLowerCase()} data-category={d.category} data-price={d.launch_price_usd??''} data-date={d.release_date}>
-<div class="shot">{d.images?.[0]?<img loading="lazy" decoding="async" width="300" height="144" src={asset(d.images[0])} alt={d.name}/>:<span>{d.category.toUpperCase()}</span>}</div>
-<div class="flex justify-between items-center mt-3"><span class="bg-black text-white text-xs font-bold px-2 py-1">{d.manufacturer.toUpperCase()}</span>{d.launch_price_usd!=null&&<strong class="text-sm" data-usd={d.launch_price_usd}>${d.launch_price_usd}</strong>}</div>
-<h3 class="text-xl mt-4"><a href={url(`archive/${d.category}/${d.id}`)}>{d.name}</a></h3><p class="text-sm opacity-60 mt-2 mb-6 grow">{d.summary}</p>
-{Object.entries(d.specs).slice(0,2).map(([k,v])=><p class="flex justify-between gap-3 text-xs font-mono opacity-70"><span>{k.toUpperCase()}</span><span class="text-right">{v}</span></p>)}
-<div class="flex justify-end gap-1 mt-3"><button class="ib" data-a="copy" aria-label="Copy JSON"><i data-lucide="copy"></i></button><button class="ib" data-a="save" aria-label="Bookmark" aria-pressed="false"><i data-lucide="bookmark"></i></button><button class="ib" data-a="cmp" aria-label="Compare" aria-pressed="false"><i data-lucide="chart-no-axes-column"></i></button></div></article>
+<article class="data-card card border border-gray-300 dark:border-gray-800 flex flex-col cursor-pointer" data-id={d.id} data-t={`${d.name} ${d.manufacturer}`.toLowerCase()} data-category={d.category} data-price={d.launch_price_usd??''} data-date={d.release_date}>
+<div class="shot">{d.images?.[0]?<img loading="lazy" decoding="async" width="400" height="300" src={asset(d.images[0])} alt={d.name}/>:<span>{d.category.toUpperCase()}</span>}<em class="chip">{d.category}</em></div>
+<div class="cbody"><div class="flex justify-between items-center"><span class="bg-black text-white text-xs font-bold px-2 py-1">{d.manufacturer.toUpperCase()}</span><span class="text-xs font-mono opacity-70">{d.release_date.slice(0,4)}</span></div>
+<h3 class="ctitle"><a href={url(`archive/${d.category}/${d.id}`)}>{d.name}</a></h3><p class="csum">{d.summary}</p>
+<ul class="cspecs">{Object.entries(d.specs).slice(0,3).map(([k,v])=><li><span>{k.replace(/_/g,' ').toUpperCase()}</span><b>{v}</b></li>)}</ul>
+<div class="cfoot">{d.launch_price_usd!=null?<strong class="cprice" data-usd={d.launch_price_usd}>${d.launch_price_usd}</strong>:<span></span>}<div class="flex gap-1"><button class="ib" data-a="copy" aria-label="Copy JSON"><Icon n="copy" c="ic4"/></button><button class="ib" data-a="save" aria-label="Bookmark" aria-pressed="false"><Icon n="bookmark" c="ic4"/></button><button class="ib" data-a="cmp" aria-label="Compare" aria-pressed="false"><Icon n="chart-no-axes-column" c="ic4"/></button></div></div></div></article>

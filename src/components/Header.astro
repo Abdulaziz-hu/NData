@@ -1,0 +1,9 @@
+---
+import {url} from '../utils/site'; import {NAV,REPO} from '../config'; import Combo from './Combo.astro'; import Icon from './Icon.astro';
+---
+<header transition:persist="header" class="hdr"><div class="hin">
+<a href={url()} class="logo" aria-label="NData home"><span class="dot"></span><span class="brand-font">N(DATA)</span></a>
+<nav class="dn" aria-label="Main">{NAV.map(([k,en,p])=><a class="navl" data-p={p} href={url(p)} data-i18n={k}>{en}</a>)}<a class="navl" href={REPO} rel="noopener" data-i18n="footer.github">GitHub</a></nav>
+<div class="dr"><button id="saved" class="ib" aria-pressed="false" aria-label="Bookmarks"><Icon n="bookmark"/></button>
+<span class="hm"><Combo kind="cur" id="cur-h"/></span><span class="hm"><Combo kind="lang" id="lang-h" icon="globe"/></span>
+<button class="ib" data-theme aria-label="Toggle theme"><Icon n="moon"/></button><button class="btn-raw install hm" hidden data-i18n="x.install">INSTALL PWA</button></div></div></header>
