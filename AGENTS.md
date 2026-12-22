@@ -41,3 +41,8 @@ Company logos live in `public/companies/<company>/`. A device can set `logo` (pa
 - Optional: `images` (paths matching `assets/devices/<category>/<id>/...`), `diy_resources` (`{title,url}`), and `image_url`/`image_license`: the last two are schema-only and not rendered anywhere, so use `images` for display.
 - Add device images under `public/assets/devices/<category>/<id>/` and list them in `images`; validation fails on missing files.
 - Content licensing: code GPL-3.0 (`LICENSE-CODE`), data ODbL 1.0 (`LICENSE-DATA`); contributors agree via PR per `CONTRIBUTING.md`.
+
+## Icons and logos
+
+- Use Lucide icons through `src/components/Icon.astro`. Add new icons there. Do not use text arrows or hand-drawn SVG icons. Any new library must be added to `CREDITS` in `src/config.ts`.
+- Logos in one dark color are turned light in the dark theme (SVG only). For other logos, add `<company>-logo-dark.<ext>` in the same folder.

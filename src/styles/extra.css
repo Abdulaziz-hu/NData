@@ -119,3 +119,4 @@ html:has(dialog[open]){overflow:hidden}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:1.25rem 1.5rem;justify-content:space-between}.facts b{font-size:clamp(1.5rem,4vw,2.25rem)}
 .finspired{font-size:.8rem;opacity:.7;margin-top:.75rem}.finspired a{text-decoration:underline}
 *{scrollbar-color:var(--accent-red) transparent}::-webkit-scrollbar-thumb,.custom-scrollbar::-webkit-scrollbar-thumb{background:var(--accent-red)}::-webkit-scrollbar-track{background:transparent}
+.facts>div{container-type:inline-size;min-width:0}.facts b{font-size:clamp(1.1rem,13cqi,2.25rem);white-space:nowrap}.cprice,.rels [data-usd]{white-space:nowrap}.arr{display:inline-flex;vertical-align:middle}[dir=rtl] .arr svg{transform:scaleX(-1)}.pn a{display:inline-flex;align-items:center;gap:.4rem}
