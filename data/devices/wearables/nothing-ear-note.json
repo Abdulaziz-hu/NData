@@ -1,5 +1,6 @@
 {
   "id": "nothing-ear-note",
+  "logo": "companies/nothing-tech/nothing-tech-logo.png",
   "name": "Nothing Ear Note",
   "category": "wearables",
   "manufacturer": "Nothing",
@@ -23,8 +24,8 @@
     "features": "AI notetaker, RECORD & TALK buttons, transcription in 90+ languages, ElevenLabs integration",
     "connector": "USB-C"
   },
-  "sources": [
-    "https://www.nothing.tech/products/ear-note"
-  ],
+  "sources": {
+    "Official Website" : "https://nothing.tech/products/ear-note"
+  },
   "last_updated": "2026-12-21"
 }

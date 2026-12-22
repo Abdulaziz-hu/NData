@@ -118,3 +118,4 @@ html:has(dialog[open]){overflow:hidden}
 .rdate{display:flex;flex-direction:column;gap:.15rem}.rdate small{font-size:.85rem;opacity:.75}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:1.25rem 1.5rem;justify-content:space-between}.facts b{font-size:clamp(1.5rem,4vw,2.25rem)}
 .finspired{font-size:.8rem;opacity:.7;margin-top:.75rem}.finspired a{text-decoration:underline}
+*{scrollbar-color:var(--accent-red) transparent}::-webkit-scrollbar-thumb,.custom-scrollbar::-webkit-scrollbar-thumb{background:var(--accent-red)}::-webkit-scrollbar-track{background:transparent}
