@@ -94,7 +94,9 @@
     "license": "MIT-Lizenz",
     "report": "Melden",
     "disclaimers": "Haftungsausschluss",
-    "credits": "Credits"
+    "credits": "Credits",
+    "inspired": "Design inspiriert von",
+    "unaffiliated": "N(DATA) steht in keiner Verbindung zu Nothing."
   },
   "credits": {
     "title": "CREDITS",

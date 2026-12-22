@@ -140,7 +140,9 @@
     "license": "MIT License",
     "report": "Report",
     "disclaimers": "Disclaimers",
-    "credits": "Credits"
+    "credits": "Credits",
+    "inspired": "Design inspired by",
+    "unaffiliated": "N(DATA) is not affiliated with Nothing."
   },
   "credits": {
     "title": "CREDITS",

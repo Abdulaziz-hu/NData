@@ -94,7 +94,9 @@
     "license": "MITライセンス",
     "report": "報告",
     "disclaimers": "免責事項",
-    "credits": "クレジット"
+    "credits": "クレジット",
+    "inspired": "デザインの着想元：",
+    "unaffiliated": "N(DATA) は Nothing とは関係ありません。"
   },
   "credits": {
     "title": "クレジット",

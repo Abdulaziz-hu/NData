@@ -3,7 +3,7 @@ import {url} from '../utils/site'; import {NAV} from '../config'; import Combo f
 const href=(p:string)=>/^https?:/.test(p)?p:url(p);
 ---
 <header transition:persist="header" class="hdr"><div class="hin">
-<a href={url()} class="logo" aria-label="NData home"><span class="dot"></span><span class="brand-font">N(DATA)</span></a>
+<a href={url()} class="logo" aria-label="NData home"><span class="mark"><img class="mark-light" src={url('assets/logos/ndata-mark-light.svg')} alt=""/><img class="mark-dark" src={url('assets/logos/ndata-mark-dark.svg')} alt=""/></span><span class="brand-font">N(DATA)</span></a>
 <nav class="dn" aria-label="Main">{NAV.map(([k,en,p])=><a class="navl" data-p={/^https?:/.test(p)?undefined:p} href={href(p)} rel={/^https?:/.test(p)?'noopener':undefined} data-i18n={k}>{en}</a>)}</nav>
 <div class="dr"><button type="button" class="ib" data-open-search data-i18n-aria="search.label" aria-label="Search the whole site"><Icon n="search"/></button><a id="bookmarks-link" class="ib bm-link" href={url('bookmarks')} data-p="bookmarks" aria-label="Bookmarks"><Icon n="bookmark"/><span id="bookmark-count" class="bm-count" hidden></span></a>
 <span class="hm"><Combo kind="cur" id="cur-h"/></span><span class="hm"><Combo kind="lang" id="lang-h" icon="globe"/></span>

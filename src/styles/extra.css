@@ -57,7 +57,7 @@ html:has(dialog[open]){overflow:hidden}
 
 .glass-panel,.hdr{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body{transition:none!important;position:relative}.shot:after{transition:none;opacity:.35}.shot:has(img):after{display:none}
 .hdr{position:sticky;top:0;z-index:50;background:var(--bg-color);border-bottom:1px solid var(--border)}.hin{max-width:80rem;margin:auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:1.5rem}
-.logo{display:flex;align-items:center;gap:.7rem;font-size:1.5rem}.dot{width:2rem;height:2rem;border-radius:50%;background:var(--accent-red)}.dn{display:flex;gap:1.5rem;margin-inline-start:auto}.dr{display:flex;gap:.6rem;align-items:center}
+.logo{display:flex;align-items:center;gap:.7rem;font-size:1.5rem}.mark{display:flex}.mark img{width:2rem;height:2rem}.mark-dark,.dark-mode .mark-light{display:none}.dark-mode .mark-dark{display:block}.dn{display:flex;gap:1.5rem;margin-inline-start:auto}.dr{display:flex;gap:.6rem;align-items:center}
 .ic,.ic4{display:inline-flex;flex:none}.ic{width:1.25rem;height:1.25rem}.ic4{width:1rem;height:1rem}.ic svg,.ic4 svg{width:100%;height:100%}.ib{display:inline-flex;align-items:center;justify-content:center;min-width:2.25rem;min-height:2.25rem}
 .ib.ib-close{border:0;background:transparent}.ib.ib-close .ic{width:1rem;height:1rem}.ib.ib-close svg{width:1rem;height:1rem}.ib.ib-close-inv:hover{color:#fff;opacity:.75}.ib.ib-close-inv:focus-visible{outline-color:#fff}
 .combo{position:relative}.cb{display:flex;align-items:center;gap:.35rem;padding:.4rem .6rem;border:1px solid var(--border);font:.8rem monospace;min-height:2.25rem}
@@ -117,3 +117,4 @@ html:has(dialog[open]){overflow:hidden}
 .src a:focus-visible{outline:2px solid var(--accent-red);outline-offset:2px}
 .rdate{display:flex;flex-direction:column;gap:.15rem}.rdate small{font-size:.85rem;opacity:.75}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:1.25rem 1.5rem;justify-content:space-between}.facts b{font-size:clamp(1.5rem,4vw,2.25rem)}
+.finspired{font-size:.8rem;opacity:.7;margin-top:.75rem}.finspired a{text-decoration:underline}
