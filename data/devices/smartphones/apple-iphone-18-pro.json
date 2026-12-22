@@ -1,0 +1,46 @@
+{
+  "id": "apple-iphone-18-pro",
+  "logo": "companies/apple/apple-logo-light.svg",
+  "name": "Apple iPhone 18 Pro",
+  "category": "smartphones",
+  "manufacturer": "Apple",
+  "release_date": "2026-09-18",
+  "launch_price_usd": 1199,
+  "images": [
+    "assets/devices/smartphones/apple/apple-iphone-18-pro-1.png",
+    "assets/devices/smartphones/apple/apple-iphone-18-pro-2.png",
+    "assets/devices/smartphones/apple/apple-iphone-18-pro-3.png"
+  ],
+  "image_license": "Official product images © Apple Inc.",
+  "summary": "Pro-tier 2026 iPhone featuring a 6.3-inch ProMotion OLED display, A20 Pro chip, 48MP Pro Fusion camera system, and USB-C up to 10Gb/s.",
+  "specs": {
+    "display": "6.3\" Super Retina XDR OLED, ProMotion up to 120Hz, 2622×1206 (460 ppi), Ceramic Shield 2",
+    "capacity": "256GB / 512GB / 1TB / 2TB",
+    "camera": "48MP Pro Fusion triple system (Main, Ultra Wide, Telephoto)",
+    "battery": "Up to 36h video playback, 33h streamed, 50% in 30m (35W+)",
+    "chip": "A20 Pro (6-core CPU, 6-core GPU, 16-core Neural Engine)",
+    "operating_system": "iOS 27",
+    "colors": "Black, Silver, Burgundy",
+    "dimensions": "150.0 × 71.9 × 8.25 mm (5.91 × 2.83 × 0.32 in)",
+    "weight": "211 g (7.44 oz)",
+    "durability": "IP68 (6m up to 30m), aluminum unibody, Ceramic Shield 2",
+    "cellular": "5G sub-6 GHz & mmWave, Gigabit LTE, dual eSIM",
+    "wireless": "Wi-Fi 7, Bluetooth 6, Thread, 2nd-gen Ultra Wideband, NFC",
+    "charging": "USB-C (USB 3 up to 10Gb/s), MagSafe & Qi2 up to 25W",
+    "security_and_controls": "Face ID, Camera Control, Action button, Emergency SOS via satellite",
+    "sensors": "LiDAR Scanner, barometer, high-g accelerometer, gyro, proximity, dual ambient light",
+    "video": "Up to 4K Dolby Vision 120 fps, ProRes Log 2, external recording",
+    "front_camera": "18MP Center Stage, Dual Capture, 4K video",
+    "audio": "Spatial Audio, Dolby Atmos, studio-quality 4-mic array",
+    "system_requirements": "macOS High Sierra 10.13.6+ or Windows 10/11",
+    "environmental": "0°–35° C operating, up to 3,000 m altitude, 100% recycled cobalt battery",
+    "in_the_box": "iPhone 18 Pro, USB-C Charge Cable (1m)"
+  },
+  "sources": {
+    "Official support page": "https://support.apple.com/en-sa/docs/iphone/301316",
+    "iPhone User Guide": "https://support.apple.com/en-sa/guide/iphone/welcome/27/ios/27",
+    "iPhone 18 Pro Repair Manual": "https://support.apple.com/en-sa/127388",
+    "iPhone 18 Pro - Info": "https://cdsassets.apple.com/live/6GJYWVAV/information/iphone-18-pro-info.pdf"
+  },
+  "last_updated": "2026-12-22"
+}

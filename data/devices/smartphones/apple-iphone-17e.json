@@ -1,0 +1,45 @@
+{
+  "id": "apple-iphone-17e",
+  "logo": "companies/apple/apple-logo-light.svg",
+  "name": "Apple iPhone 17e",
+  "category": "smartphones",
+  "manufacturer": "Apple",
+  "release_date": "2026-03-11",
+  "launch_price_usd": 699,
+  "images": [
+    "assets/devices/smartphones/apple/apple-iphone-17e-1.png",
+    "assets/devices/smartphones/apple/apple-iphone-17e-2.webp",
+    "assets/devices/smartphones/apple/apple-iphone-17e-3.jpg"
+  ],
+  "image_license": "Official product images © Apple Inc.",
+  "summary": "The entry-level iPhone 17 model with A19 performance, a 48MP Fusion camera, 256GB base storage, and 15W MagSafe/Qi2.",
+  "specs": {
+    "display": "6.1\" Super Retina XDR OLED, 2532×1170 (460 ppi), Ceramic Shield 2",
+    "capacity": "256GB / 512GB",
+    "camera": "48MP Fusion (2x Telephoto crop), 12MP TrueDepth front",
+    "battery": "Up to 26h video playback, 21h streamed, 50% in 30m (20W+)",
+    "chip": "A19 (6-core CPU, 4-core GPU, 16-core Neural Engine)",
+    "operating_system": "iOS 26 (iOS 27 compatible)",
+    "colors": "Black, White, Soft Pink",
+    "dimensions": "146.7 × 71.5 × 7.8 mm (5.78 × 2.82 × 0.31 in)",
+    "weight": "169 g (5.96 oz)",
+    "durability": "IP68 (6m up to 30m), aluminum frame, glass back",
+    "cellular": "Apple C1X modem (5G sub-6 GHz, Gigabit LTE)",
+    "wireless": "Wi-Fi 6, Bluetooth 5.3, NFC",
+    "charging": "USB-C (USB 2), MagSafe & Qi2 up to 15W",
+    "security_and_controls": "Face ID, Action button, Emergency SOS via satellite",
+    "sensors": "Barometer, high-g accelerometer, gyro, proximity, dual ambient light",
+    "video": "Up to 4K Dolby Vision 60 fps, slo-mo 1080p 240 fps",
+    "audio": "Spatial Audio, Dolby Atmos, HEVC/AAC/ALAC/FLAC",
+    "system_requirements": "macOS or Windows with iTunes/Finder/Apple Devices",
+    "environmental": "0°–35° C operating, up to 3,000 m altitude, 30% recycled content",
+    "in_the_box": "iPhone 17e, USB-C Charge Cable (1m)"
+  },
+  "sources": {
+    "Official support page": "https://support.apple.com/en-sa/docs/iphone/301285",
+    "iPhone User Guide": "https://support.apple.com/en-sa/guide/iphone/welcome/27/ios/27",
+    "iPhone 17e Repair Manual": "https://support.apple.com/en-sa/125956",
+    "iPhone 17e - Info": "https://cdsassets.apple.com/live/6GJYWVAV/information/iphone-17e-info.pdf"
+  },
+  "last_updated": "2026-12-22"
+}
