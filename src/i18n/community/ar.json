@@ -95,7 +95,9 @@
     "license": "رخصة MIT",
     "report": "الإبلاغ",
     "disclaimers": "إخلاء المسؤولية",
-    "credits": "الاعتمادات"
+    "credits": "الاعتمادات",
+    "inspired": "التصميم مستوحى من",
+    "unaffiliated": "لا توجد علاقة بين N(DATA) وشركة Nothing."
   },
   "credits": {
     "title": "الاعتمادات",

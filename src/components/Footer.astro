@@ -3,6 +3,6 @@ import {url} from '../utils/site'; import {FOOT} from '../config';
 const href=(p:string)=>/^https?:/.test(p)?p:url(p);
 ---
 <footer transition:persist="footer" class="ftr"><div class="fin">
-<div class="fabout"><p class="logo"><span class="dot"></span><span class="brand-font">N(DATA)</span></p><p class="text-sm opacity-60 mt-3" data-i18n="footer.description">Open source tech specification database. Designed for transparency. Built for speed.</p></div>
+<div class="fabout"><p class="logo"><span class="mark"><img class="mark-light" src={url('assets/logos/ndata-mark-light.svg')} alt=""/><img class="mark-dark" src={url('assets/logos/ndata-mark-dark.svg')} alt=""/></span><span class="brand-font">N(DATA)</span></p><p class="text-sm opacity-60 mt-3" data-i18n="footer.description">Open source tech specification database. Designed for transparency. Built for speed.</p><p class="finspired"><span data-i18n="footer.inspired">Design inspired by</span> <a href="https://nothing.tech" target="_blank" rel="noopener noreferrer">Nothing</a>. <span data-i18n="footer.unaffiliated">N(DATA) is not affiliated with Nothing.</span></p></div>
 <div class="fcols">{FOOT.map(([hk,h,links],i)=><div class="fcol"><span class="opacity-60" data-i18n={hk}>{h}</span>{links.map(([k,t,p])=><a href={href(p)} data-i18n={k}>{t}</a>)}
 {i===2&&<><button data-open="credits" data-i18n="footer.credits">Credits</button><button class="install" hidden data-i18n="x.install">INSTALL PWA</button></>}</div>)}</div></div></footer>
