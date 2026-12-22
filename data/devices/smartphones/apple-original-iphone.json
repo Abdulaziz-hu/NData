@@ -1,0 +1,39 @@
+{
+  "id": "apple-original-iphone",
+  "logo": "companies/apple/apple-logo-light.svg",
+  "name": "Apple Original iPhone",
+  "category": "smartphones",
+  "manufacturer": "Apple",
+  "release_date": "2007-06-29",
+  "launch_price_usd": 599,
+  "images": [
+    "assets/devices/smartphones/apple/apple-original-iphone-1.png",
+    "assets/devices/smartphones/apple/apple-original-iphone-2.png",
+    "assets/devices/smartphones/apple/apple-original-iphone-3.jpeg"
+  ],
+  "image_license": "Official product images © Apple Inc.",
+  "summary": "The original iPhone, revolutionizing the smartphone industry with its intuitive interface and sleek design.",
+  "specs": {
+    "display": "3.5\" Multi-Touch, 480×320 (163 ppi)",
+    "capacity": "8GB / 16GB",
+    "camera": "2.0 MP",
+    "battery": "Up to 8h talk, 250h standby, 6h web, 7h video, 24h audio",
+    "operating_system": "OS X",
+    "dimensions": "115 × 61 × 11.6 mm (4.5 × 2.4 × 0.46 in)",
+    "weight": "135 g (4.8 oz)",
+    "cellular": "Quad-band GSM (850/900/1800/1900 MHz), EDGE",
+    "wireless": "Wi-Fi (802.11b/g), Bluetooth 2.0+EDR",
+    "ports": "30-pin dock connector, 3.5 mm headphone jack",
+    "audio": "AAC, MP3, MP3 VBR, Audible, Apple Lossless, AIFF, WAV",
+    "video": "H.264 / MPEG-4 (up to 640×480, 30 fps)",
+    "headphones": "Stereo earphones with mic (32 ohms, 20Hz–20kHz)",
+    "system_requirements": "Mac OS X v10.4.10+ or Windows XP/Vista, USB 2.0, iTunes 7.3+",
+    "environmental": "0°–35° C operating, up to 3,000 m altitude",
+    "in_the_box": "iPhone, Stereo Headset, Dock, USB Cable, Power Adapter, Cloth"
+  },
+  "sources": {
+    "Official Support Page": "https://support.apple.com/en-sa/112445",
+    "iPhone User Guide for iOS 3.1": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma616_iphone_ios3_1_user_guide.pdf"
+  },
+  "last_updated": "2026-12-22"
+}

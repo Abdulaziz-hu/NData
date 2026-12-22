@@ -1,0 +1,42 @@
+{
+  "id": "apple-iphone-3g",
+  "logo": "companies/apple/apple-logo-light.svg",
+  "name": "Apple iPhone 3G",
+  "category": "smartphones",
+  "manufacturer": "Apple",
+  "release_date": "2008-07-11",
+  "launch_price_usd": 199,
+  "images": [
+    "assets/devices/smartphones/apple/apple-iphone-3g-1.png"
+  ],
+  "image_license": "Official product images © Apple Inc.",
+  "summary": "The second-generation iPhone, adding 3G cellular connectivity, Assisted GPS, and the App Store at a lower entry price.",
+  "specs": {
+    "display": "3.5\" Multi-Touch, 480×320 (163 ppi)",
+    "capacity": "8GB / 16GB",
+    "camera": "2.0 MP with photo geotagging",
+    "battery": "Up to 5h 3G / 10h 2G talk, 300h standby, 5h 3G / 6h Wi-Fi web, 7h video, 24h audio",
+    "colors": "Black (8GB); Black or White (16GB)",
+    "dimensions": "115.5 × 62.1 × 12.3 mm (4.5 × 2.4 × 0.48 in)",
+    "weight": "133 g (4.7 oz)",
+    "cellular": "UMTS/HSDPA (850/1900/2100 MHz), GSM/EDGE (850/900/1800/1900 MHz)",
+    "wireless": "Wi-Fi (802.11b/g), Bluetooth 2.0+EDR",
+    "gps": "Assisted GPS",
+    "sensors": "Accelerometer, proximity sensor, ambient light sensor",
+    "ports": "30-pin dock connector, 3.5 mm headphone jack, built-in speaker, mic, SIM tray",
+    "controls": "Sleep/wake, Ring/silent, Volume up/down, Home",
+    "audio": "AAC, Protected AAC, MP3, MP3 VBR, Audible (1–4), Apple Lossless, AIFF, WAV",
+    "video": "H.264 / MPEG-4 (up to 640×480, 30 fps)",
+    "headphones": "Stereo earphones with mic (32 ohms, 20Hz–20kHz)",
+    "system_requirements": "Mac OS X v10.4.10+ or Windows XP/Vista, USB 2.0, iTunes 7.7+",
+    "environmental": "0°–35° C operating, 5%–95% humidity, up to 3,000 m altitude",
+    "in_the_box": "iPhone 3G, Stereo Headset with mic, USB Cable, Power Adapter, SIM eject tool, Cloth"
+  },
+  "sources": {
+    "Official Support Page": "https://support.apple.com/en-sa/docs/iphone/132035",
+    "iPhone User Guide for iOS 3.1": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma616_iphone_ios3_1_user_guide.pdf",
+    "iPhone User Guide for iOS 4.2 and 4.3": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1539_iphone_ios4_user_guide.pdf",
+    "iPhone 3G - Info": "https://cdsassets.apple.com/live/6GJYWVAV/information/ma618_iphone_3g_important_product_information_guide.pdf"
+  },
+  "last_updated": "2026-12-22"
+}
