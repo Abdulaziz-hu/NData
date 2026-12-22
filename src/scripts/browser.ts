@@ -1,5 +1,5 @@
 import {navigate} from 'astro:transitions/client';
-import {load} from './data'; import {tr} from './i18n'; import {say,el} from './ui'; import {swipeClose} from './sheet'; import {getBookmarks,toggleBookmark,subscribeBookmarks} from './bookmarks';
+import {load} from './data'; import {openCompare} from './compare'; import {tr} from './i18n'; import {say} from './ui'; import {swipeClose} from './sheet'; import {getBookmarks,toggleBookmark,subscribeBookmarks} from './bookmarks';
 const $=(s:string)=>document.querySelector(s) as any,all=(s:string)=>[...document.querySelectorAll<HTMLElement>(s)];
 type State={cat:string;q:string;sort:string;limit:number};
 const DEFAULTS:State={cat:'all',q:'',sort:'',limit:12};
@@ -17,7 +17,7 @@ function init(){const grid=$('#grid');if(!grid)return;ac?.abort();ac=new AbortCo
   for(const c of all('.data-card')){const id=c.dataset.id!,ok=c.dataset.t!.includes(q)&&(state.cat==='all'||c.dataset.category===state.cat);if(ok)n++;c.hidden=!ok||n>state.limit;
    c.querySelector('[data-a=save]')!.setAttribute('aria-pressed',String(saved.includes(id)));c.querySelector('[data-a=cmp]')!.setAttribute('aria-pressed',String(cmp.includes(id)))}
   $('#none').hidden=n>0;$('#more').hidden=n<=state.limit;
-  const cn=cmp.length?`(${cmp.length})`:'';
+  const cn=cmp.length?`(${cmp.length})`:'';const bar=$('#cmpbar');if(bar)bar.hidden=!cmp.length;
   for(const e of all('[data-count]'))e.textContent=String(n);
   for(const e of all('[data-cmp-count]'))e.textContent=cn;
   const badge=$('#fbadge');if(badge){const active=(state.cat!=='all'?1:0)+(state.sort?1:0);badge.textContent=String(active);badge.hidden=!active}
@@ -33,11 +33,9 @@ function init(){const grid=$('#grid');if(!grid)return;ac?.abort();ac=new AbortCo
  grid.onclick=(e:any)=>{const c=e.target.closest('.data-card'),a=e.target.closest('[data-a]')?.dataset.a;if(!c||!a)return;const id=c.dataset.id;
   if(a==='copy'){const href=c.querySelector('a')?.href;if(href)navigator.clipboard?.writeText(href).then(()=>say(tr('card.copied','Copied')),()=>{})}
   if(a==='save'){toggleBookmark(id);return}
-  if(a==='cmp')cmp=cmp.includes(id)?cmp.filter(x=>x!==id):[...cmp,id].slice(-3);render()};
- for(const b of all('[data-compare]'))b.onclick=async()=>{if(fd?.open)fd.close();const box=$('#cmpbox'),items:any[]=await Promise.all(cmp.map(load)).catch(()=>[]),close=el('button','btn-raw',tr('compare.close','Close'));close.onclick=()=>box.close();
-  const cols=el('div','flex gap-6 overflow-x-auto','',...items.map(d=>el('div','flex-1 min-w-40','',el('h3','brand-font text-xl',d.name),...Object.entries(d.specs).map(([k,v])=>el('p','text-xs font-mono my-2',k+': '+v)))));
-  const foot=el('div','flex gap-2 mt-4');if(cmp.length){const clear=el('button','btn-raw',tr('compare.clear','Clear all'));clear.onclick=()=>{cmp=[];render();box.close()};foot.append(clear)}foot.append(close);
-  box.replaceChildren(items.length?cols:el('p','',tr('compare.empty','Pick up to 3 items with the compare button on each card.')),foot);box.showModal()};
+  if(a==='cmp'){if(cmp.includes(id))cmp=cmp.filter(x=>x!==id);else if(cmp.length<3)cmp=[...cmp,id];else say(tr('compare.max','You can compare up to 3 items.'));render()}};
+ for(const b of all('[data-compare]'))b.onclick=async()=>{if(fd?.open)fd.close();const items:any[]=await Promise.all(cmp.map(load)).catch(()=>[]);
+  openCompare($('#cmpbox'),items,id=>{cmp=cmp.filter(x=>x!==id);render()},()=>{cmp=[];render()})};
  subscribeBookmarks(render,signal);
  for(const b of all('[data-cat]'))b.onclick=()=>{state.cat=b.dataset.cat!;state.limit=12;apply()};
  for(const b of all('[data-sort]'))b.onclick=()=>setSort(b.dataset.sort!);

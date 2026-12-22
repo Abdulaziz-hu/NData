@@ -46,3 +46,7 @@ Company logos live in `public/companies/<company>/`. A device can set `logo` (pa
 
 - Use Lucide icons through `src/components/Icon.astro`. Add new icons there. Do not use text arrows or hand-drawn SVG icons. Any new library must be added to `CREDITS` in `src/config.ts`.
 - Logos in one dark color are turned light in the dark theme (SVG only). For other logos, add `<company>-logo-dark.<ext>` in the same folder.
+
+## Compare and photo viewer
+
+- The compare view is `src/scripts/compare.ts`. The zoom viewer is `src/components/Lightbox.astro` with `src/scripts/lightbox.ts`.

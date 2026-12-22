@@ -65,7 +65,7 @@ addEventListener('touchend',e=>{const p=e.changedTouches[0],dx=p.clientX-x;if(!o
 let io:IntersectionObserver|undefined;
 function init(){const rel=location.pathname.slice(base.length).replace(/index\.html$/,'');
  $$('[data-p]').forEach(a=>{const p=a.dataset.p!,on=p===''?rel==='':rel.startsWith(p);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- const h=$('.hdr').offsetHeight;root.style.setProperty('--head',h+'px');
+ const h=$('.hdr').offsetHeight,head=new ResizeObserver(()=>root.style.setProperty('--head',$('.hdr').getBoundingClientRect().height+'px'));head.observe($('.hdr'));
  io?.disconnect();const f=$('.find');if(f){const s=document.createElement('div');s.className='fs';f.before(s);io=new IntersectionObserver(([e])=>f.classList.toggle('small',!e.isIntersecting&&e.boundingClientRect.top<h),{rootMargin:`-${h}px 0px 0px 0px`});io.observe(s)}
  bindBookmarkHeader();
  apply();paint();labels();$('#main').focus({preventScroll:true})}

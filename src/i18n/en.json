@@ -106,7 +106,13 @@
     "title": "COMPARE",
     "empty": "Add items to compare (up to 4)",
     "clear": "CLEAR ALL",
-    "close": "CLOSE"
+    "close": "CLOSE",
+    "diff": "Only show differences",
+    "remove": "Remove",
+    "price": "Price",
+    "released": "Released",
+    "more": "Add one more item to see the differences.",
+    "max": "You can compare up to 3 items."
   },
   "bookmarks": {
     "title": "BOOKMARKS",
