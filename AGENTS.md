@@ -6,7 +6,7 @@ Static Astro 7 + Tailwind 4 archive of hardware specs, deployed to GitHub Pages.
 
 - `npm install`
 - `npm run dev`: site is served under `/NData` by default (`http://localhost:4321/NData/`), because `base` defaults to `/NData` in `astro.config.mjs`. Override with `BASE=/` (and optionally `SITE=...`). Dev skips `prebuild`/`postbuild`, so `public/api/export.*` and the service-worker precache do not exist until you build.
-- `npm run validate`: run from the repo root after editing `data/devices/**`. Checks JSON Schema, that every `images` entry exists under `public/`, and that the file path equals `<category>/<id>.json`.
+- `npm run validate`: run from the repo root after editing `data/devices/**`. Checks JSON Schema, that every local `images` file exists under `public/`, and that the file path equals `<category>/<id>.json`.
 - `npm run build`: always use this instead of bare `astro build`. `prebuild` validates and generates `public/api/export.{json,csv}`; `postbuild` rewrites `dist/sw.js` with the precache list and cache version.
 - `npm run preview`: serves the built `dist/`.
 - There is no lint, format, typecheck, or test script. Verification = `npm run validate` + `npm run build`.
@@ -38,7 +38,7 @@ Company logos live in `public/companies/<company>/`. A device can set `logo` (pa
 
 - `data/schemas/device.schema.json` has `additionalProperties: false`; any new device field must be added to the schema too.
 - Required: `id`, `name`, `category`, `manufacturer`, `release_date` (date or `""`), `launch_price_usd` (number or `null`), `summary`, `specs` (string→string), `sources` (array of http(s) links, or an object of `"name": "link"`; read it with `sourceList()` from `site.ts`), `last_updated` (date).
-- Optional: `images` (paths matching `assets/devices/<category>/<id>/...`), `diy_resources` (`{title,url}`), and `image_url`/`image_license`: the last two are schema-only and not rendered anywhere, so use `images` for display.
+- Optional: `images` (each a path under `assets/devices/`, an `https://` image link, or `{file, source, name}`; `load()` in `site.ts` turns them into `images` strings plus `credits`, see `CONTRIBUTING.md`), `diy_resources` (`{title,url}`), and `image_url`/`image_license`: the last two are schema-only and not rendered anywhere, so use `images` for display.
 - Add device images under `public/assets/devices/<category>/<id>/` and list them in `images`; validation fails on missing files.
 - Content licensing: code GPL-3.0 (`LICENSE-CODE`), data ODbL 1.0 (`LICENSE-DATA`); contributors agree via PR per `CONTRIBUTING.md`.
 
