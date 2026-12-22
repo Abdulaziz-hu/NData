@@ -1,14 +1,10 @@
-// Resolves manufacturer names to logo files in public/assets/companies/.
-// This runs at build time in Astro frontmatter only.
+// Company logos from public/companies/<company>/, resolved at build time.
 import fs from 'node:fs';
 import path from 'node:path';
-import { url } from './site';
+import { url, devices } from './site';
 
-const DIR = path.join(process.cwd(), 'public', 'assets', 'companies');
-const EXTS = ['svg', 'webp', 'png', 'jpg', 'jpeg'];
-
-// Manufacturer slug → logo filename slug, for cases where they differ.
-const ALIASES: Record<string, string> = {};
+const DIR = path.join(process.cwd(), 'public', 'companies');
+const IMAGE = /\.(svg|webp|avif|png|jpe?g)$/i;
 
 export function brandSlug(name: string) {
   return name
@@ -20,33 +16,20 @@ export function brandSlug(name: string) {
     .replace(/^-+|-+$/g, '');
 }
 
-let cache: { mtime: number; files: Map<string, string> } | null = null;
-
-function logoFiles() {
+function folderLogo(slug: string) {
   try {
-    const mtime = fs.statSync(DIR).mtimeMs;
-    if (cache && cache.mtime === mtime) return cache.files;
-    const files = new Map<string, string>();
-    const entries = fs.readdirSync(DIR).filter((f) => !f.startsWith('.'));
-    // Earlier extensions win when the same brand has multiple formats.
-    for (const ext of EXTS) {
-      for (const file of entries) {
-        if (path.extname(file).slice(1).toLowerCase() !== ext) continue;
-        const slug = path.basename(file, path.extname(file)).toLowerCase();
-        if (!files.has(slug)) files.set(slug, file);
-      }
-    }
-    cache = { mtime, files };
-    return files;
+    const files = fs.readdirSync(path.join(DIR, slug)).filter((f) => IMAGE.test(f));
+    const file = files.find((f) => f.startsWith(`${slug}-logo.`)) ?? files.sort()[0];
+    return file ? `companies/${slug}/${file}` : null;
   } catch {
-    cache = null;
-    return new Map<string, string>();
+    return null;
   }
 }
 
 export function brandLogo(name: string) {
   const slug = brandSlug(name);
   if (!slug) return null;
-  const file = logoFiles().get(ALIASES[slug] ?? slug);
-  return file ? url(`assets/companies/${file}`) : null;
+  const set = devices.find((d: any) => d.logo && brandSlug(d.manufacturer) === slug)?.logo;
+  const file = set ?? folderLogo(slug);
+  return file ? url(file) : null;
 }

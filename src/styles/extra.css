@@ -116,3 +116,4 @@ html:has(dialog[open]){overflow:hidden}
 .src a:hover,.src a:focus-visible{background:var(--text-color);color:var(--bg-color)}
 .src a:focus-visible{outline:2px solid var(--accent-red);outline-offset:2px}
 .rdate{display:flex;flex-direction:column;gap:.15rem}.rdate small{font-size:.85rem;opacity:.75}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:1.25rem 1.5rem;justify-content:space-between}.facts b{font-size:clamp(1.5rem,4vw,2.25rem)}

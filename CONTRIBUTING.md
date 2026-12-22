@@ -8,6 +8,10 @@ Translations: edit files in `src/i18n/community/`.
 
 ## Company logos
 
-Manufacturer logos live in `public/assets/companies/`. Name each file after the lowercase, kebab-case form of the `manufacturer` value, for example `Nothing` → `nothing.svg`, `Samsung Electronics` → `samsung-electronics.svg`. Prefer SVG; `.webp`, `.png`, `.jpg`, and `.jpeg` are also supported. Use a transparent background that stays legible on a light tile.
+Put each logo in its own folder, for example `public/companies/nothing-tech/nothing-tech-logo.png`. Then add this to any device from that company:
 
-If no matching file exists, the interface falls back to the manufacturer name automatically, so a missing logo never breaks a page.
+```json
+"logo": "companies/nothing-tech/nothing-tech-logo.png"
+```
+
+It applies to all devices with the same `manufacturer`. You can skip the field if the folder name matches the manufacturer (`Nothing` uses `public/companies/nothing/`). Use SVG, PNG, WebP, AVIF or JPG, with a background that reads well on a light tile.
