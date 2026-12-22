@@ -60,7 +60,13 @@
     "title": "VERGLEICH",
     "empty": "Artikel zum Vergleich hinzufugen (max. 4)",
     "clear": "ALLE LOSCHEN",
-    "close": "SCHLIESSEN"
+    "close": "SCHLIESSEN",
+    "diff": "Nur Unterschiede zeigen",
+    "remove": "Entfernen",
+    "price": "Preis",
+    "released": "Erschienen",
+    "more": "Füge noch ein Gerät hinzu, um Unterschiede zu sehen.",
+    "max": "Du kannst bis zu 3 Geräte vergleichen."
   },
   "bookmarks": {
     "title": "LESEZEICHEN",

@@ -41,7 +41,7 @@ const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
         <aside class="home-index" aria-labelledby="home-index-title">
           <div class="home-index-head">
             <h2 id="home-index-title" class="home-index-title" data-i18n="home.index_title">INDEX SNAPSHOT</h2>
-            <a class="home-index-link" href={url('stats')}><span data-i18n="home.statistics">STATISTICS</span> <span aria-hidden="true">→</span></a>
+            <a class="home-index-link" href={url('stats')}><span data-i18n="home.statistics">STATISTICS</span> <Icon n="arrow-right" c="ic4 arr"/></a>
           </div>
           <dl class="home-index-grid">
             <div><dt data-i18n="home.entries">ENTRIES</dt><dd>{String(devices.length).padStart(2,'0')}</dd></div>
@@ -72,11 +72,11 @@ const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
         {categories.map((c,i)=>
           <a class="home-cat" href={url('archive')+'?c='+c.name}>
             <div class="home-cat-top"><span class="home-cat-num">{String(i+1).padStart(2,'0')}</span><span class="home-cat-count"><b>{c.count}</b> <span data-i18n="home.entries">ENTRIES</span></span></div>
-            <div class="home-cat-title-row"><h3 class="home-cat-name" data-i18n={'filters.'+c.name}>{c.label}</h3><span class="home-cat-arrow" aria-hidden="true">↗</span></div>
+            <div class="home-cat-title-row"><h3 class="home-cat-name" data-i18n={'filters.'+c.name}>{c.label}</h3><span class="home-cat-arrow"><Icon n="arrow-up-right" c="ic4 arr"/></span></div>
             {c.min!=null&&c.max!=null?
               <div class="home-cat-price"><div class="home-cat-price-row"><span data-i18n="home.launch_range">LAUNCH RANGE</span><span class="home-cat-prices"><span data-usd={c.min}>{money(c.min)}</span><span aria-hidden="true">-</span><span data-usd={c.max}>{money(c.max)}</span></span></div><div class="home-cat-bar" aria-hidden="true"><i style={`--from:${c.from}%;--to:${c.to}%`}></i></div></div>
               :<p class="home-cat-price-missing" data-i18n="home.no_price">No launch price listed yet.</p>}
-            <div class="home-cat-foot"><span><span class="home-cat-foot-label" data-i18n="home.top_maker">MOST LISTED</span> <b><Brand name={c.top} variant="inline"/></b>{c.topCount?` ×${c.topCount}`:''}</span><span class="home-cat-open"><span data-i18n="home.open_category">OPEN</span> <span aria-hidden="true">↗</span></span></div>
+            <div class="home-cat-foot"><span><span class="home-cat-foot-label" data-i18n="home.top_maker">MOST LISTED</span> <b><Brand name={c.top} variant="inline"/></b>{c.topCount?` ×${c.topCount}`:''}</span><span class="home-cat-open"><span data-i18n="home.open_category">OPEN</span> <Icon n="arrow-up-right" c="ic4 arr"/></span></div>
           </a>)}
       </nav>
     </div>
@@ -91,7 +91,7 @@ const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
       {featured.length?
         <div class="home-devices">{featured.map(d=><Card d={d} actions={false}/>)}</div>
         :<p class="home-empty" data-i18n="home.empty">No devices in the archive yet.</p>}
-      <div class="home-more"><a class="home-text-link" href={url('archive')}><span data-i18n="home.all_entries">ALL ENTRIES</span> <span class="home-count-badge">{devices.length}</span> <span aria-hidden="true">→</span></a></div>
+      <div class="home-more"><a class="home-text-link" href={url('archive')}><span data-i18n="home.all_entries">ALL ENTRIES</span> <span class="home-count-badge">{devices.length}</span> <Icon n="arrow-right" c="ic4 arr"/></a></div>
     </div>
   </section>
 
@@ -103,24 +103,24 @@ const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
       </header>
       <div class="home-resources">
         <a class="home-resource" href={url('api/export.json')} download>
-          <div class="home-resource-top"><span class="home-resource-tag">JSON</span><span class="home-resource-action"><span data-i18n="home.download">DOWNLOAD</span> <span aria-hidden="true">↓</span></span></div>
+          <div class="home-resource-top"><span class="home-resource-tag">JSON</span><span class="home-resource-action"><span data-i18n="home.download">DOWNLOAD</span> <Icon n="download" c="ic4 arr"/></span></div>
           <h3 data-i18n="home.resource_json">JSON EXPORT</h3><p data-i18n="home.resource_json_desc">The complete archive in one file.</p>
         </a>
         <a class="home-resource" href={url('api/export.csv')} download>
-          <div class="home-resource-top"><span class="home-resource-tag">CSV</span><span class="home-resource-action"><span data-i18n="home.download">DOWNLOAD</span> <span aria-hidden="true">↓</span></span></div>
+          <div class="home-resource-top"><span class="home-resource-tag">CSV</span><span class="home-resource-action"><span data-i18n="home.download">DOWNLOAD</span> <Icon n="download" c="ic4 arr"/></span></div>
           <h3 data-i18n="home.resource_csv">CSV EXPORT</h3><p data-i18n="home.resource_csv_desc">Every device in a spreadsheet-ready file.</p>
         </a>
         <a class="home-resource" href={sampleId?url(`api/device/${sampleId}.json`):url('archive')}>
-          <div class="home-resource-top"><span class="home-resource-tag">GET</span><span class="home-resource-action"><span data-i18n="home.sample">SAMPLE</span> <span aria-hidden="true">→</span></span></div>
+          <div class="home-resource-top"><span class="home-resource-tag">GET</span><span class="home-resource-action"><span data-i18n="home.sample">SAMPLE</span> <Icon n="arrow-right" c="ic4 arr"/></span></div>
           <h3 data-i18n="home.resource_api">DEVICE API</h3><p data-i18n="home.resource_api_desc">Fetch any single record as JSON.</p>
         </a>
         <a class="home-resource" href={url('stats')}>
-          <div class="home-resource-top"><span class="home-resource-tag">STATS</span><span class="home-resource-action"><span data-i18n="home.explore">EXPLORE</span> <span aria-hidden="true">→</span></span></div>
+          <div class="home-resource-top"><span class="home-resource-tag">STATS</span><span class="home-resource-action"><span data-i18n="home.explore">EXPLORE</span> <Icon n="arrow-right" c="ic4 arr"/></span></div>
           <h3 data-i18n="home.resource_stats">ARCHIVE STATS</h3><p data-i18n="home.resource_stats_desc">Coverage, prices and data quality.</p>
         </a>
       </div>
       <div class="home-contrib">
-        <p><span data-i18n="home.contribute_note">Missing a device or found an error?</span> <a class="home-contrib-link" href={REPO+'/blob/main/CONTRIBUTING.md'} rel="noopener"><span data-i18n="home.contribute">CONTRIBUTE ON GITHUB</span> <span aria-hidden="true">↗</span></a></p>
+        <p><span data-i18n="home.contribute_note">Missing a device or found an error?</span> <a class="home-contrib-link" href={REPO+'/blob/main/CONTRIBUTING.md'} rel="noopener"><span data-i18n="home.contribute">CONTRIBUTE ON GITHUB</span> <Icon n="arrow-up-right" c="ic4 arr"/></a></p>
         <p class="home-license" data-i18n="home.license_note">Data: ODbL 1.0 · Code: GPL-3.0 · No account, no tracking.</p>
       </div>
     </div>

@@ -17,7 +17,12 @@ import i14 from 'lucide-static/icons/download.svg?raw';
 import i15 from 'lucide-static/icons/sliders-horizontal.svg?raw';
 import i16 from 'lucide-static/icons/share-2.svg?raw';
 import i17 from 'lucide-static/icons/copy.svg?raw';
-const I:Record<string,string>={'bookmark':i0,'chart-no-axes-column':i1,'globe':i2,'moon':i3,'search':i4,'link':i5,'house':i6,'database':i7,'newspaper':i8,'info':i9,'arrow-up':i10,'menu':i11,'x':i12,'chevron-down':i13,'download':i14,'sliders-horizontal':i15,'share-2':i16,'copy':i17};
+import a0 from 'lucide-static/icons/arrow-left.svg?raw';
+import a1 from 'lucide-static/icons/arrow-right.svg?raw';
+import a2 from 'lucide-static/icons/arrow-up-right.svg?raw';
+import z0 from 'lucide-static/icons/zoom-in.svg?raw';
+import z1 from 'lucide-static/icons/zoom-out.svg?raw';
+const I:Record<string,string>={'bookmark':i0,'chart-no-axes-column':i1,'globe':i2,'moon':i3,'search':i4,'link':i5,'house':i6,'database':i7,'newspaper':i8,'info':i9,'arrow-up':i10,'menu':i11,'x':i12,'chevron-down':i13,'download':i14,'sliders-horizontal':i15,'share-2':i16,'copy':i17,'zoom-in':z0,'zoom-out':z1,'arrow-left':a0,'arrow-right':a1,'arrow-up-right':a2};
 const {n,c='ic'}=Astro.props;
 ---
 <span class={c} aria-hidden="true" set:html={I[n]}></span>

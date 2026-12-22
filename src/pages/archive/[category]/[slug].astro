@@ -1,4 +1,5 @@
 ---
+import Lightbox from '../../../components/Lightbox.astro';
 import L from '../../../layouts/BaseLayout.astro'; import Icon from '../../../components/Icon.astro'; import Brand from '../../../components/Brand.astro'; import {devices,url,asset,sourceList,REPO} from '../../../utils/site';
 export function getStaticPaths() {
   return devices.map((d) => ({ params: { category: d.category, slug: d.id }, props: { d } }));
@@ -20,9 +21,9 @@ const {file,...raw}=d; const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov
 {specs.length>0&&<section><h2 class="dh">Key specs</h2><div class="tiles">{specs.slice(0,4).map(([k,v])=><div class="tile"><span>{nice(k)}</span><b>{v}</b></div>)}</div></section>}
 <section><h2 class="dh">Full specifications</h2><dl class="specs">{specs.map(([k,v])=><div><dt>{nice(k)}</dt><dd>{v}</dd></div>)}</dl></section>
 {d.diy_resources?.length>0&&<section><h2 class="dh">Repair guides</h2><ul class="plain">{d.diy_resources.map((r:any)=><li><a href={r.url} rel="noopener">{r.title}</a></li>)}</ul></section>}
-<section><h2 class="dh">Sources{sources.length>0&&<span class="src-n">{sources.length}</span>}</h2>{sources.length?<ul class="src">{sources.map(([name,href])=>{const {hostname,pathname}=new URL(href);const host=hostname.replace(/^www\./,'');const path=pathname.replace(/\/$/,'');return <li><a href={href} target="_blank" rel="noopener noreferrer" title={href}><span><b>{name===href?host:name}</b><small dir="ltr">{name===href?path||host:host+path}</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>})}</ul>:<p class="opacity-70">No sources yet. <a class="underline" href={REPO+'/edit/main'+file}>Add one on GitHub</a>.</p>}</section>
-{related.length>0&&<section><h2 class="dh">More in {d.category}</h2><div class="rels">{related.map((x:any)=><a href={link(x)}><b>{x.name}</b><Brand name={x.manufacturer} variant="inline"/>{x.launch_price_usd!=null&&<span data-usd={x.launch_price_usd}>${x.launch_price_usd}</span>}</a>)}</div></section>}
-<nav class="pn" aria-label="Previous and next">{prev?<a href={link(prev)}>&larr; {prev.name}</a>:<span></span>}{next?<a href={link(next)}>{next.name} &rarr;</a>:<span></span>}</nav>
+<section><h2 class="dh">Sources{sources.length>0&&<span class="src-n">{sources.length}</span>}</h2>{sources.length?<ul class="src">{sources.map(([name,href])=>{const {hostname,pathname}=new URL(href);const host=hostname.replace(/^www\./,'');const path=pathname.replace(/\/$/,'');return <li><a href={href} target="_blank" rel="noopener noreferrer" title={href}><span><b>{name===href?host:name}</b><small dir="ltr">{name===href?path||host:host+path}</small></span><Icon n="arrow-up-right" c="ic4 arr"/><span class="sr-only">(opens in a new tab)</span></a></li>})}</ul>:<p class="opacity-70">No sources yet. <a class="underline" href={REPO+'/edit/main'+file}>Add one on GitHub</a>.</p>}</section>
+{related.length>0&&<section><h2 class="dh">More in {d.category}</h2><div class="rels">{related.map((x:any)=><a href={link(x)}><Brand name={x.manufacturer}/><b>{x.name}</b>{x.launch_price_usd!=null&&<span data-usd={x.launch_price_usd}>${x.launch_price_usd}</span>}</a>)}</div></section>}
+<nav class="pn" aria-label="Previous and next">{prev?<a href={link(prev)}><Icon n="arrow-left" c="ic4 arr"/>{prev.name}</a>:<span></span>}{next?<a href={link(next)}>{next.name}<Icon n="arrow-right" c="ic4 arr"/></a>:<span></span>}</nav>
 <details class="rawj"><summary>Raw JSON</summary><button class="btn-raw" type="button" data-act="json" data-i18n="spec.copy_json">Copy JSON</button><pre id="raw">{JSON.stringify(raw,null,2)}</pre></details>
 <p class="text-xs font-mono opacity-70 mt-6">Last updated {d.last_updated}. Data license: ODbL 1.0.</p></div>
 <script>import {say} from '../../../scripts/ui';import {tr} from '../../../scripts/i18n';import {getBookmarks,toggleBookmark,subscribeBookmarks} from '../../../scripts/bookmarks';
@@ -33,4 +34,4 @@ const id=r.dataset.id!,bm=r.querySelector<HTMLButtonElement>('[data-act=save]')!
 r.onclick=e=>{const a=(e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;if(!a)return;
  if(a==='save'){toggleBookmark(id);sync()}
  if(a==='link'){if(navigator.share)navigator.share({title:document.title,url:location.href}).catch(()=>{});else navigator.clipboard?.writeText(location.href).then(()=>say(tr('card.copied','Copied')))}
- if(a==='json')navigator.clipboard?.writeText(r.querySelector('#raw')!.textContent!).then(()=>say(tr('card.copied','Copied')))}})</script></L>
+ if(a==='json')navigator.clipboard?.writeText(r.querySelector('#raw')!.textContent!).then(()=>say(tr('card.copied','Copied')))}})</script><Lightbox/></L>

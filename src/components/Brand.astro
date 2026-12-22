@@ -1,5 +1,5 @@
 ---
-import { brandLogo } from '../utils/brands';
+import { brandLogo, brandTheme } from '../utils/brands';
 interface Props {
   name: string;
   variant?: 'badge' | 'inline';
@@ -7,7 +7,8 @@ interface Props {
 }
 const { name, variant = 'badge', class: className } = Astro.props;
 const logo = brandLogo(name);
+const theme = variant === 'inline' ? brandTheme(name) : { dark: null, invert: false };
 ---
 {logo
-  ? <span class:list={['brand', `brand-${variant}`, 'brand-has-logo', className]} title={name}><img src={logo} alt={name} loading="lazy" decoding="async"/></span>
+  ? <span class:list={['brand', `brand-${variant}`, 'brand-has-logo', { 'brand-invert': theme.invert, 'brand-two': theme.dark }, className]} title={name}><img src={logo} alt={name} loading="lazy" decoding="async"/>{theme.dark && <img class="brand-night" src={theme.dark} alt={name} loading="lazy" decoding="async"/>}</span>
   : <span class:list={['brand', `brand-${variant}`, 'brand-fallback', className]}>{name}</span>}

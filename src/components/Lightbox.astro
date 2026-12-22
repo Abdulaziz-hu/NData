@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="zoom" aria-label="Photo viewer">
+<div class="zm-stage"><img alt="" draggable="false"/></div>
+<div class="zm-bar">
+<button type="button" class="ib" data-z="prev" aria-label="Previous photo"><Icon n="arrow-left"/></button>
+<button type="button" class="ib" data-z="out" aria-label="Zoom out"><Icon n="zoom-out"/></button>
+<output>100%</output>
+<button type="button" class="ib" data-z="in" aria-label="Zoom in"><Icon n="zoom-in"/></button>
+<button type="button" class="ib" data-z="next" aria-label="Next photo"><Icon n="arrow-right"/></button>
+<button type="button" class="ib" data-close aria-label="Close"><Icon n="x"/></button>
+</div>
+</dialog>
+<script src="../scripts/lightbox.ts"></script>

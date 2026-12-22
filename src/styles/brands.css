@@ -8,3 +8,9 @@
 .brand-inline{max-width:8rem;text-transform:uppercase;white-space:nowrap}
 .brand-inline.brand-has-logo img{height:1.35em;max-width:100%}
 .rels .brand-has-logo{opacity:.85}
+.brand .brand-night,.dark-mode .brand-two img{display:none}
+.dark-mode .brand-two .brand-night{display:block}
+.dark-mode .brand-invert img{filter:invert(1)}
+.rels .brand{align-self:flex-start;margin-bottom:.5rem}
+.rels .brand-has-logo{opacity:1}
+.rels span.brand{font:700 .75rem var(--dot-matrix);opacity:1}
