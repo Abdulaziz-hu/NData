@@ -1,0 +1,54 @@
+{
+  "id": "google-pixel-2",
+  "logo": "companies/google/google-wordmark.svg",
+  "name": "Google Pixel 2",
+  "category": "smartphones",
+  "manufacturer": "Google",
+  "release_date": "2017-10-19",
+  "launch_price_usd": 649,
+  "images": [
+    {
+      "file": "assets/devices/smartphones/google/google-pixel-2-1.webp",
+      "source": "https://i.insider.com/59d51c3ec68d7b29008b784a?width=800&format=jpeg&auto=webp",
+      "name": "Business Insider"
+    },
+    {
+      "file": "assets/devices/smartphones/google/google-pixel-2-2.jpg",
+      "source": "https://www.notebookcheck.net/fileadmin/_processed_/5/5/csm_intro_pixel2_bdddeef84b.jpg",
+      "name": "NotebookCheck"
+    },
+    {
+      "file": "assets/devices/smartphones/google/google-pixel-2-3.webp",
+      "source": "https://www.techradar.com/reviews/google-pixel-2-review",
+      "name": "TechRadar"
+    }
+  ],
+  "image_license": "Official product images © Google LLC.",
+  "summary": "Second-generation Google smartphone with a 5-inch FHD AMOLED display, Snapdragon 835 chip, 12.2MP OIS camera, and IP67 water resistance.",
+  "specs": {
+    "display": "5.0\" FHD AMOLED, 1920×1080 (441 ppi), Always-on, Gorilla Glass 5",
+    "capacity": "64GB / 128GB",
+    "camera": "12.2MP rear (f/1.8, OIS, EIS, dual-pixel PDAF), 8MP front (f/2.4)",
+    "battery": "2,700 mAh Li-Ion, USB Power Delivery fast charging",
+    "chip": "Qualcomm Snapdragon 835 (octa-core, Adreno 540, Pixel Visual Core)",
+    "ram": "4GB LPDDR4X",
+    "operating_system": "Android 8.0 Oreo (up to Android 11)",
+    "colors": "Just Black, Clearly White, Kinda Blue",
+    "dimensions": "145.7 × 69.7 × 7.8 mm (5.74 × 2.74 × 0.31 in)",
+    "weight": "143 g (5.04 oz)",
+    "durability": "IP67, aluminum with hybrid coating, Gorilla Glass 5",
+    "cellular": "GSM, CDMA, EV-DO, UMTS, LTE",
+    "wireless": "Wi-Fi 802.11a/b/g/n/ac 2x2 MIMO, Bluetooth 5.0+LE, NFC, eSIM",
+    "ports": "USB-C (USB 3.1 Gen 1), Nano-SIM",
+    "security_and_controls": "Pixel Imprint rear fingerprint sensor, Active Edge",
+    "sensors": "Accelerometer, gyro, proximity, ambient light, barometer, compass, Hall effect",
+    "video": "4K 30 fps, 1080p 30/60/120 fps, 720p 30/60/240 fps",
+    "audio": "Stereo front-firing speakers, LDAC/aptX/aptX HD"
+  },
+  "sources": {
+    "Google Support": "https://support.google.com/pixelphone/answer/16043605#zippy=:~:text=Pixel%202%20phones%20(2017)",
+    "Wikipedia": "https://en.wikipedia.org/wiki/Pixel_2",
+    "IFixit Repair Guide": "https://www.ifixit.com/Device/Google_Pixel_2"
+  },
+  "last_updated": "2026-12-22"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "google-pixel",
+  "logo": "companies/google/google-wordmark.svg",
+  "name": "Google Pixel",
+  "category": "smartphones",
+  "manufacturer": "Google",
+  "release_date": "2016-10-20",
+  "launch_price_usd": 649,
+  "images": [
+    {
+      "file": "assets/devices/smartphones/google/google-pixel-1.jpg",
+      "source": "https://time.com/4517121/google-pixel-phone-2016-specs/",
+      "name": "Time"
+    },
+    {
+      "file": "assets/devices/smartphones/google/google-pixel-2.webp",
+      "source": "https://i.ebayimg.com/images/g/aqMAAOSwmLlYB3iP/s-l1200.jpg",
+      "name": "eBay"
+    }
+  ],
+  "image_license": "Official product images © Google LLC.",
+  "summary": "The first Android smartphone designed and made by Google, featuring a Snapdragon 821 chip, 12.3MP camera, and 5-inch AMOLED display.",
+  "specs": {
+    "display": "5.0\" FHD AMOLED, 1920×1080 (441 ppi), Gorilla Glass 4",
+    "capacity": "32GB / 128GB (UFS 2.0)",
+    "camera": "12.3MP rear (f/2.0, EIS, laser/PDAF), 8MP front (f/2.4)",
+    "battery": "2,770 mAh Li-Ion, USB-C fast charging",
+    "chip": "Qualcomm Snapdragon 821 (quad-core, Adreno 530)",
+    "ram": "4GB LPDDR4",
+    "operating_system": "Android 7.1 Nougat (up to Android 10)",
+    "dimensions": "143.8 × 69.5 × 8.5 mm (5.66 × 2.74 × 0.33 in)",
+    "weight": "143 g (5.04 oz)",
+    "durability": "IP53",
+    "cellular": "GSM, CDMA, TD-SCDMA, UMTS, LTE",
+    "wireless": "Wi-Fi 802.11a/b/g/n/ac, Bluetooth 4.2, NFC, GPS",
+    "ports": "USB-C (USB 3.0), 3.5 mm headphone jack, Nano-SIM",
+    "security_and_controls": "Pixel Imprint rear fingerprint sensor",
+    "sensors": "Accelerometer, gyro, proximity, barometer, compass, Hall effect",
+    "video": "4K 30 fps, 1080p 30/60/120 fps, 720p 240 fps",
+    "audio": "Bottom-firing loudspeaker, 3.5 mm jack",
+    "models": "G-2PW4100 (NA), G-2PW4200 (Intl), codename Sailfish"
+  },
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Pixel_(1st_generation)",
+    "IFixit Repair Guide": "https://www.ifixit.com/Device/Google_Pixel"
+  },
+  "last_updated": "2026-12-22"
+}

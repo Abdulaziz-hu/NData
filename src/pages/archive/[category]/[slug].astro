@@ -8,12 +8,13 @@ const {d}=Astro.props; const same=devices.filter(x=>x.category===d.category).sor
 const prev=same[i-1],next=same[i+1]; const others=same.filter(x=>x.id!==d.id);
 const related=[...others.filter(x=>x.manufacturer===d.manufacturer),...others.filter(x=>x.manufacturer!==d.manufacturer)].slice(0,4);
 const specs=Object.entries(d.specs); const link=(x:any)=>url(`archive/${x.category}/${x.id}`); const nice=(k:string)=>k.replace(/_/g,' ');
-const {file,...raw}=d; const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '); const sources=sourceList(d.sources);
+const {file}=d,raw=d.json; const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '); const sources=sourceList(d.sources);
 ---
 <L title={d.name} wide><div class="dp" data-id={d.id}>
 <nav class="crumbs" aria-label="Breadcrumb"><a href={url('archive')}>Archive</a> / <a href={url('archive')+'?c='+d.category}>{d.category}</a> / <span>{d.name}</span></nav>
 <div class="dhero"><div class="gal"><div class="gmain">{d.images?.length?<img id="gmain" src={asset(d.images[0])} alt={d.name}/>:<div class="gnone"><b>{d.category.toUpperCase()}</b><span>No photo yet.</span><a href={REPO+'/blob/main/CONTRIBUTING.md'}>Add one on GitHub</a></div>}</div>
-{d.images?.length>1&&<div class="thumbs">{d.images.map((s:string,n:number)=><button data-img={asset(s)} aria-pressed={n===0} aria-label={`Photo ${n+1}`}><img loading="lazy" src={asset(s)} alt=""/></button>)}</div>}</div>
+{d.images?.length>1&&<div class="thumbs">{d.images.map((s:string,n:number)=><button data-img={asset(s)} data-src={d.credits[n]?.url} data-name={d.credits[n]?.name} aria-pressed={n===0} aria-label={`Photo ${n+1}`}><img loading="lazy" src={asset(s)} alt=""/></button>)}</div>}
+{d.credits.some(Boolean)&&<p class="credit" hidden={!d.credits[0]}>Photo source: <a href={d.credits[0]?.url} target="_blank" rel="noopener noreferrer">{d.credits[0]?.name}</a></p>}</div>
 <div class="dinfo"><p class="flex flex-wrap gap-2 items-center"><Brand name={d.manufacturer}/><span class="text-xs font-mono opacity-70 uppercase">{d.category}</span></p>
 <h1 class="dtitle">{d.name}</h1><p class="lead">{d.summary}</p>
 <div class="facts"><div><span>Launch price</span>{d.launch_price_usd!=null?<b data-usd={d.launch_price_usd}>${d.launch_price_usd}</b>:<b>Not listed</b>}</div><div><span>Released</span>{d.release_date?<time class="rdate" datetime={d.release_date}><b>{d.release_date.slice(0,4)}</b><small>{months[Number(d.release_date.slice(5,7))-1]} {d.release_date.slice(8,10)}</small></time>:<b>Not listed</b>}</div></div>
@@ -29,7 +30,7 @@ const {file,...raw}=d; const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov
 <script>import {say} from '../../../scripts/ui';import {tr} from '../../../scripts/i18n';import {getBookmarks,toggleBookmark,subscribeBookmarks} from '../../../scripts/bookmarks';
 let ac:AbortController|undefined;
 document.addEventListener('astro:page-load',()=>{const r=document.querySelector<HTMLElement>('.dp');if(!r)return;ac?.abort();ac=new AbortController();const {signal}=ac;document.addEventListener('astro:before-swap',()=>ac?.abort(),{once:true});const m=r.querySelector<HTMLImageElement>('#gmain');
-r.querySelectorAll<HTMLButtonElement>('[data-img]').forEach(b=>b.onclick=()=>{m!.src=b.dataset.img!;r.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+r.querySelectorAll<HTMLButtonElement>('[data-img]').forEach(b=>b.onclick=()=>{m!.src=b.dataset.img!;const c=r.querySelector<HTMLElement>('.credit');if(c){const a=c.querySelector('a')!;c.hidden=!b.dataset.src;a.href=b.dataset.src||'';a.textContent=b.dataset.name||''}r.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 const id=r.dataset.id!,bm=r.querySelector<HTMLButtonElement>('[data-act=save]')!,bl=bm.querySelector<HTMLElement>('[data-i18n]')!;const sync=()=>{const on=getBookmarks().includes(id);bm.setAttribute('aria-pressed',String(on));bl.dataset.i18n=on?'card.bookmarked':'card.bookmark';bl.dataset.en=on?'Bookmarked':'Bookmark';bl.textContent=tr(bl.dataset.i18n,bl.dataset.en);bm.title=bl.textContent!};sync();subscribeBookmarks(sync,signal);document.addEventListener('ndata:lang',sync,{signal});
 r.onclick=e=>{const a=(e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;if(!a)return;
  if(a==='save'){toggleBookmark(id);sync()}

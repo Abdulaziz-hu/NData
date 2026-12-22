@@ -90,8 +90,34 @@
     "images": {
       "type": "array",
       "items": {
-        "type": "string",
-        "pattern": "^assets/devices/[a-z0-9/_.-]+\\.(png|jpg|jpeg|webp|avif)$"
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^(https://\\S+|assets/devices/[a-z0-9/_.-]+\\.(png|jpg|jpeg|webp|avif))$"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^(https://\\S+|assets/devices/[a-z0-9/_.-]+\\.(png|jpg|jpeg|webp|avif))$"
+              },
+              "source": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
       }
     },
     "diy_resources": {
