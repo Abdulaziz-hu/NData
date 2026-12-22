@@ -1,0 +1,10 @@
+/* Manufacturer logos: badge (card/detail) and inline (small labels). */
+.brand{display:inline-flex;align-items:center;justify-content:center;min-width:0;max-width:100%;line-height:1;vertical-align:middle}
+.brand img{display:block;width:auto;object-fit:contain}
+.brand-badge{box-sizing:border-box;padding:.3rem .5rem;font-size:.75rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.brand-badge.brand-fallback{background:#000;color:#fff}
+.brand-badge.brand-has-logo{height:1.75rem;padding:.25rem .5rem;background:#fff;color:#000;border:1px solid var(--border)}
+.brand-badge.brand-has-logo img{height:1.1rem;max-width:6.5rem}
+.brand-inline{max-width:8rem;text-transform:uppercase;white-space:nowrap}
+.brand-inline.brand-has-logo img{height:1.35em;max-width:100%}
+.rels .brand-has-logo{opacity:.85}

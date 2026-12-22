@@ -1,4 +1,5 @@
 ---
-const {rows,pre='',suf=''}=Astro.props; const max=Math.max(1,...rows.map((r:any)=>r[1]));
+import Brand from './Brand.astro';
+const {rows,pre='',suf='',brand=false}=Astro.props; const max=Math.max(1,...rows.map((r:any)=>r[1]));
 ---
-<div class="bars" role="list">{rows.map(([l,v]:any)=><div class="brow" role="listitem"><span>{l}</span><i style={`width:${Math.max(2,v/max*100)}%`}></i><b>{pre}{v.toLocaleString('en')}{suf}</b></div>)}</div>
+<div class="bars" role="list">{rows.map(([l,v]:any)=><div class="brow" role="listitem"><span>{brand?<Brand name={l} variant="inline"/>:l}</span><i style={`width:${Math.max(2,v/max*100)}%`}></i><b>{pre}{v.toLocaleString('en')}{suf}</b></div>)}</div>

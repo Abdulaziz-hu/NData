@@ -1,5 +1,5 @@
 ---
-import L from '../../../layouts/BaseLayout.astro'; import Icon from '../../../components/Icon.astro'; import {devices,url,asset,REPO} from '../../../utils/site';
+import L from '../../../layouts/BaseLayout.astro'; import Icon from '../../../components/Icon.astro'; import Brand from '../../../components/Brand.astro'; import {devices,url,asset,sourceList,REPO} from '../../../utils/site';
 export function getStaticPaths() {
   return devices.map((d) => ({ params: { category: d.category, slug: d.id }, props: { d } }));
 }
@@ -7,23 +7,23 @@ const {d}=Astro.props; const same=devices.filter(x=>x.category===d.category).sor
 const prev=same[i-1],next=same[i+1]; const others=same.filter(x=>x.id!==d.id);
 const related=[...others.filter(x=>x.manufacturer===d.manufacturer),...others.filter(x=>x.manufacturer!==d.manufacturer)].slice(0,4);
 const specs=Object.entries(d.specs); const link=(x:any)=>url(`archive/${x.category}/${x.id}`); const nice=(k:string)=>k.replace(/_/g,' ');
-const {file,...raw}=d;
+const {file,...raw}=d; const sources=sourceList(d.sources);
 ---
 <L title={d.name} wide><div class="dp" data-id={d.id}>
 <nav class="crumbs" aria-label="Breadcrumb"><a href={url('archive')}>Archive</a> / <a href={url('archive')+'?c='+d.category}>{d.category}</a> / <span>{d.name}</span></nav>
 <div class="dhero"><div class="gal"><div class="gmain">{d.images?.length?<img id="gmain" src={asset(d.images[0])} alt={d.name}/>:<div class="gnone"><b>{d.category.toUpperCase()}</b><span>No photo yet.</span><a href={REPO+'/blob/main/CONTRIBUTING.md'}>Add one on GitHub</a></div>}</div>
 {d.images?.length>1&&<div class="thumbs">{d.images.map((s:string,n:number)=><button data-img={asset(s)} aria-pressed={n===0} aria-label={`Photo ${n+1}`}><img loading="lazy" src={asset(s)} alt=""/></button>)}</div>}</div>
-<div class="dinfo"><p class="flex flex-wrap gap-2 items-center"><span class="bg-black text-white text-xs font-bold px-2 py-1">{d.manufacturer.toUpperCase()}</span><span class="text-xs font-mono opacity-70 uppercase">{d.category}</span></p>
+<div class="dinfo"><p class="flex flex-wrap gap-2 items-center"><Brand name={d.manufacturer}/><span class="text-xs font-mono opacity-70 uppercase">{d.category}</span></p>
 <h1 class="dtitle">{d.name}</h1><p class="lead">{d.summary}</p>
 <div class="facts"><div><span>Launch price</span>{d.launch_price_usd!=null?<b data-usd={d.launch_price_usd}>${d.launch_price_usd}</b>:<b>Not listed</b>}</div><div><span>Released</span><b>{d.release_date||'Not listed'}</b></div><div><span>Specs</span><b>{specs.length}</b></div></div>
 <div class="acts"><button class="ib act-ic" data-act="save" aria-pressed="false" title="Bookmark"><Icon n="bookmark"/><span class="sr-only" data-i18n="card.bookmark">Bookmark</span></button><button class="ib act-ic" data-act="link" title="Share" data-i18n-title="spec.share"><Icon n="share-2"/><span class="sr-only" data-i18n="spec.share">Share</span></button><button class="ib act-ic" data-act="json" title="Copy JSON" data-i18n-title="spec.copy_json"><Icon n="copy"/><span class="sr-only" data-i18n="spec.copy_json">Copy JSON</span></button><a class="btn-raw" href={REPO+'/edit/main'+file}>Edit on GitHub</a><a class="btn-raw" href={REPO+'/issues/new?title='+encodeURIComponent('Error: '+d.id)}>Report error</a></div></div></div>
 {specs.length>0&&<section><h2 class="dh">Key specs</h2><div class="tiles">{specs.slice(0,4).map(([k,v])=><div class="tile"><span>{nice(k)}</span><b>{v}</b></div>)}</div></section>}
 <section><h2 class="dh">Full specifications</h2><dl class="specs">{specs.map(([k,v])=><div><dt>{nice(k)}</dt><dd>{v}</dd></div>)}</dl></section>
 {d.diy_resources?.length>0&&<section><h2 class="dh">Repair guides</h2><ul class="plain">{d.diy_resources.map((r:any)=><li><a href={r.url} rel="noopener">{r.title}</a></li>)}</ul></section>}
-<section><h2 class="dh">Sources</h2>{d.sources?.length?<ul class="plain">{d.sources.map((s:string)=><li><a href={s} rel="noopener">{s}</a></li>)}</ul>:<p class="opacity-70">No sources yet. <a class="underline" href={REPO+'/edit/main'+file}>Add one on GitHub</a>.</p>}</section>
-{related.length>0&&<section><h2 class="dh">More in {d.category}</h2><div class="rels">{related.map((x:any)=><a href={link(x)}><b>{x.name}</b><span>{x.manufacturer}</span>{x.launch_price_usd!=null&&<span data-usd={x.launch_price_usd}>${x.launch_price_usd}</span>}</a>)}</div></section>}
+<section><h2 class="dh">Sources{sources.length>0&&<span class="src-n">{sources.length}</span>}</h2>{sources.length?<ul class="src">{sources.map(([name,href])=>{const {hostname,pathname}=new URL(href);const host=hostname.replace(/^www\./,'');const path=pathname.replace(/\/$/,'');return <li><a href={href} target="_blank" rel="noopener noreferrer" title={href}><span><b>{name===href?host:name}</b><small dir="ltr">{name===href?path||host:host+path}</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>})}</ul>:<p class="opacity-70">No sources yet. <a class="underline" href={REPO+'/edit/main'+file}>Add one on GitHub</a>.</p>}</section>
+{related.length>0&&<section><h2 class="dh">More in {d.category}</h2><div class="rels">{related.map((x:any)=><a href={link(x)}><b>{x.name}</b><Brand name={x.manufacturer} variant="inline"/>{x.launch_price_usd!=null&&<span data-usd={x.launch_price_usd}>${x.launch_price_usd}</span>}</a>)}</div></section>}
 <nav class="pn" aria-label="Previous and next">{prev?<a href={link(prev)}>&larr; {prev.name}</a>:<span></span>}{next?<a href={link(next)}>{next.name} &rarr;</a>:<span></span>}</nav>
-<details class="rawj"><summary>Raw JSON</summary><pre id="raw">{JSON.stringify(raw,null,2)}</pre></details>
+<details class="rawj"><summary>Raw JSON</summary><button class="btn-raw" type="button" data-act="json" data-i18n="spec.copy_json">Copy JSON</button><pre id="raw">{JSON.stringify(raw,null,2)}</pre></details>
 <p class="text-xs font-mono opacity-70 mt-6">Last updated {d.last_updated}. Data license: ODbL 1.0.</p></div>
 <script>import {say} from '../../../scripts/ui';import {tr} from '../../../scripts/i18n';import {getBookmarks,toggleBookmark,subscribeBookmarks} from '../../../scripts/bookmarks';
 let ac:AbortController|undefined;

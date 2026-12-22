@@ -1,5 +1,5 @@
 ---
 import L from '../layouts/BaseLayout.astro';
-import {REPO} from '../utils/site';
+import MdPage from '../components/MdPage.astro';
 ---
-<L title="License"><h1>License</h1><h2>Website code: GPL-3.0</h2><p><a href={REPO+'/blob/main/LICENSE-CODE'}>Read the code license</a></p><h2>Device data: ODbL 1.0</h2><p>Use it for free. Give credit, and share changed databases under the same license.</p><p><a href={REPO+'/blob/main/LICENSE-DATA'}>Read the data license</a></p></L>
+<L title="License"><MdPage slug="license"/></L>

@@ -1,0 +1,11 @@
+---
+import {url} from '../utils/site';
+const {slug}=Astro.props;
+const files=import.meta.glob<any>('../content/*/*.md',{eager:true});
+const pages=await Promise.all(Object.entries(files).filter(([p])=>p.endsWith(`/${slug}.md`)).map(async([p,m])=>({
+ code:p.split('/').at(-2)!,
+ html:(await m.compiledContent()).replace(/href="\/(?!\/)/g,`href="${url()}`)})));
+const css=pages.map(({code})=>code==='en'?'':`[data-md="${code}"]{display:none}html[lang="${code}"] [data-md="${code}"]{display:block}html[lang="${code}"] [data-md="en"]{display:none}`).join('');
+---
+<style is:inline set:html={css}></style>
+{pages.map(({code,html})=><div data-md={code} lang={code} dir={code==='ar'?'rtl':'ltr'} set:html={html}/>)}

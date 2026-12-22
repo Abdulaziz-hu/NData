@@ -1,5 +1,5 @@
 ---
 import L from '../layouts/BaseLayout.astro';
-import h from '../legal/terms-of-service.html?raw'; import {url} from '../utils/site';
+import MdPage from '../components/MdPage.astro';
 ---
-<L title="Terms of Service"><Fragment set:html={h.replace(/href="\/(?!\/)(pages\/)?/g,`href="${url()}`)}/></L>
+<L title="Terms of Service"><MdPage slug="terms-of-service"/></L>

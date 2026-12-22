@@ -4,6 +4,8 @@ import {setLang,apply,lang,tr} from './i18n';
 import {say,paint,cur,currencies} from './ui';
 import {swipeClose} from './sheet';
 import {getBookmarks,subscribeBookmarks} from './bookmarks';
+import {initIntro} from './intro';
+initIntro();
 const $=(s:string,r:ParentNode=document)=>r.querySelector(s) as any,$$=(s:string)=>[...document.querySelectorAll<HTMLElement>(s)];
 const root=document.documentElement,base=document.body.dataset.base!;
 const store=(k:string,v?:string)=>{try{if(v!==undefined)localStorage[k]=v;return localStorage[k]}catch{}};
