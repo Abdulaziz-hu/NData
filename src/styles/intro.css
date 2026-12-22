@@ -1,0 +1,246 @@
+/* --- INITIAL-ENTRY INTRO --- */
+/* Shown only when <html> has .intro-active (set before first paint). */
+.intro {
+    --intro-hold: 1000ms;
+    --intro-exit: 420ms;
+    --intro-ease: cubic-bezier(0.76, 0, 0.24, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    place-items: center;
+    overflow: hidden;
+    padding: calc(1.5rem + env(safe-area-inset-top)) calc(1.5rem + env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) calc(1.5rem + env(safe-area-inset-left));
+    background: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 0 var(--accent-red);
+    direction: ltr;
+    isolation: isolate;
+    overscroll-behavior: none;
+    touch-action: none;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--text-color) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    opacity: 0.09;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+    pointer-events: none;
+}
+
+html.intro-active {
+    overflow: hidden;
+}
+
+html.intro-active .intro {
+    display: grid;
+    animation: intro-out var(--intro-exit) var(--intro-ease) var(--intro-hold) both;
+}
+
+.intro-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: min(34rem, 100%);
+}
+
+.intro-meta,
+.intro-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.intro-meta {
+    opacity: 0;
+    animation: intro-fade 320ms ease-out 120ms both;
+}
+
+.intro-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.55rem;
+    background: var(--accent-red);
+}
+
+.intro-mark {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 3vw, 1.5rem);
+}
+
+.intro-disc {
+    position: relative;
+    flex: none;
+    width: clamp(2.2rem, 6vw, 3.4rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent-red);
+    opacity: 0;
+    animation: intro-disc 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.intro-disc::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--accent-red);
+    border-radius: 50%;
+    animation: intro-ring 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 140ms both;
+}
+
+.intro-word {
+    font-family: var(--dot-matrix);
+    font-size: clamp(3rem, 11.5vw, 6.4rem);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    animation: intro-word 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 80ms both;
+}
+
+.intro-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.intro-track {
+    position: relative;
+    height: 3px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--text-color) 16%, transparent);
+}
+
+.intro-track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), var(--bg-color) calc(10% - 1px), var(--bg-color) 10%);
+    pointer-events: none;
+}
+
+.intro-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--accent-red);
+    transform-origin: left center;
+    animation: intro-fill 900ms cubic-bezier(0.65, 0, 0.35, 1) 80ms both;
+}
+
+.intro-foot {
+    opacity: 0;
+    animation: intro-fade 320ms ease-out 520ms both;
+}
+
+@keyframes intro-out {
+    0% {
+        transform: translateY(0);
+        visibility: visible;
+    }
+    100% {
+        transform: translateY(-100%);
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+@keyframes intro-disc {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes intro-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+@keyframes intro-word {
+    0% {
+        clip-path: inset(0 100% 0 0);
+        transform: translateX(-0.35rem);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+        transform: translateX(0);
+    }
+}
+
+@keyframes intro-fill {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes intro-fade {
+    0% {
+        opacity: 0;
+        transform: translateY(0.35rem);
+    }
+    100% {
+        opacity: 0.65;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 420px) {
+    .intro-meta,
+    .intro-foot {
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.intro-active {
+        overflow: auto;
+    }
+
+    html.intro-active .intro {
+        display: none !important;
+        animation: none !important;
+    }
+
+    .intro,
+    .intro *,
+    .intro *::before,
+    .intro *::after {
+        animation: none !important;
+    }
+}

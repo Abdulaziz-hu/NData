@@ -1,3 +1,4 @@
+@import './brands.css';
 body{margin:0}.doc{max-width:56rem;margin:auto;padding:3rem 1.5rem;min-height:60vh}.doc h1{font-size:3rem;margin-bottom:1rem}.doc h2{font-size:1.5rem;margin:1.5rem 0 .5rem}.doc p{margin:.75rem 0}.doc a{text-decoration:underline}
 .spec{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border);padding:.9rem 0;font-family:monospace}.spec dd{font-weight:700;text-align:end}[hidden]{display:none!important}
 .navl{font-family:var(--dot-matrix);border-bottom:2px solid transparent}.navl[aria-current]{border-color:var(--accent-red)}select{background:var(--bg-color);color:inherit;max-width:5.5rem}
@@ -102,3 +103,17 @@ html:has(dialog[open]){overflow:hidden}
 .bm-empty{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:4rem 1.5rem;text-align:center;border:1px dashed var(--border)}.bm-empty .ic{width:2.25rem;height:2.25rem;opacity:.55}.bm-empty h2{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}.bm-empty p{margin:0;max-width:32rem;opacity:.75}.bm-empty a{margin-top:.5rem;text-decoration:none}
 #bm-grid>.data-card{content-visibility:auto;contain-intrinsic-size:auto 34rem}
 @media(max-width:767px){.bm-meta{width:100%;justify-content:space-between}.bm-empty{padding:3rem 1rem}}
+
+.src-n{margin-inline-start:.6rem;font-size:.6em;opacity:.6}
+.src{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.75rem}
+.src li{margin:0;display:flex}
+.src a{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border:1px solid var(--border);text-decoration:none;color:var(--text-color)}
+.src a>span:first-child{display:grid;min-width:0}
+.src b{overflow-wrap:anywhere}
+.src small{opacity:.65;font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+[dir=rtl] .src small{text-align:right}
+.src svg{flex:none}
+.src a:hover,.src a:focus-visible{background:var(--text-color);color:var(--bg-color)}
+.src a:focus-visible{outline:2px solid var(--accent-red);outline-offset:2px}
+.rdate{display:flex;flex-direction:column;gap:.15rem}.rdate small{font-size:.85rem;opacity:.75}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:1.25rem 1.5rem;justify-content:space-between}.facts b{font-size:clamp(1.5rem,4vw,2.25rem)}

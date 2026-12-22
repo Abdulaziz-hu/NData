@@ -1,0 +1,13 @@
+---
+import { brandLogo } from '../utils/brands';
+interface Props {
+  name: string;
+  variant?: 'badge' | 'inline';
+  class?: string;
+}
+const { name, variant = 'badge', class: className } = Astro.props;
+const logo = brandLogo(name);
+---
+{logo
+  ? <span class:list={['brand', `brand-${variant}`, 'brand-has-logo', className]} title={name}><img src={logo} alt={name} loading="lazy" decoding="async"/></span>
+  : <span class:list={['brand', `brand-${variant}`, 'brand-fallback', className]}>{name}</span>}

@@ -64,11 +64,24 @@
       }
     },
     "sources": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "format": "uri"
-      }
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          }
+        }
+      ]
     },
     "last_updated": {
       "type": "string",
@@ -100,6 +113,10 @@
           }
         }
       }
+    },
+    "logo": {
+      "type": "string",
+      "pattern": "^companies/[a-z0-9-]+/[a-z0-9_.-]+\\.(svg|png|jpg|jpeg|webp|avif)$"
     }
   }
 }

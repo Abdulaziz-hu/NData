@@ -1,10 +1,11 @@
 ---
 import L from '../layouts/BaseLayout.astro';
 import Card from '../components/DeviceCard.astro';
+import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import Drawer from '../components/Drawer.astro';
 import '../styles/home.css';
-import {devices,url,REPO} from '../utils/site';
+import {devices,url,REPO,sourceList} from '../utils/site';
 
 const money=(n:number)=>new Intl.NumberFormat('en',{style:'currency',currency:'USD'}).format(n);
 const prices=devices.map(d=>d.launch_price_usd).filter((n:any):n is number=>typeof n==='number'&&Number.isFinite(n));
@@ -20,7 +21,7 @@ const categories=[...new Set(devices.map(d=>d.category))].sort().map(name=>{
   const top=[...mc].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
   return {name,label:labels[name]??name.toUpperCase(),count:items.length,min,max,top:top?.[0]??'',topCount:top?.[1]??0,from:min!=null&&globalMax?(min/globalMax)*100:0,to:max!=null&&globalMax?(max/globalMax)*100:100};
 });
-const rank=(d:any)=>Object.keys(d.specs??{}).length*10+(d.sources?.length??0)*4+(d.images?.length??0)*3;
+const rank=(d:any)=>Object.keys(d.specs??{}).length*10+sourceList(d.sources).length*4+(d.images?.length??0)*3;
 const ranked=[...devices].sort((a,b)=>rank(b)-rank(a)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
 const selected:any[]=categories.map(c=>ranked.find(d=>d.category===c.name)).filter(Boolean);
 for(const d of ranked)if(selected.length<4&&!selected.includes(d))selected.push(d);
@@ -46,7 +47,7 @@ const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
             <div><dt data-i18n="home.entries">ENTRIES</dt><dd>{String(devices.length).padStart(2,'0')}</dd></div>
             <div><dt data-i18n="home.categories">CATEGORIES</dt><dd>{String(categories.length).padStart(2,'0')}</dd></div>
             <div><dt data-i18n="home.makers">MAKERS</dt><dd>{String(makers).padStart(2,'0')}</dd></div>
-            <div><dt data-i18n="home.avg_price">AVG. LAUNCH PRICE</dt><dd class="home-index-price">{avg!=null?<span data-usd={avg}>{money(avg)}</span>:<span>—</span>}</dd></div>
+            <div><dt data-i18n="home.avg_price">AVG. LAUNCH PRICE</dt><dd class="home-index-price">{avg!=null?<span data-usd={avg}>{money(avg)}</span>:<span>-</span>}</dd></div>
           </dl>
           <p class="home-index-note"><span class="home-pulse" aria-hidden="true"></span><span data-i18n="home.index_note">Built from the data files on every publish.</span></p>
         </aside>
@@ -73,9 +74,9 @@ const sampleId=[...devices].sort((a,b)=>a.id.localeCompare(b.id))[0]?.id;
             <div class="home-cat-top"><span class="home-cat-num">{String(i+1).padStart(2,'0')}</span><span class="home-cat-count"><b>{c.count}</b> <span data-i18n="home.entries">ENTRIES</span></span></div>
             <div class="home-cat-title-row"><h3 class="home-cat-name" data-i18n={'filters.'+c.name}>{c.label}</h3><span class="home-cat-arrow" aria-hidden="true">↗</span></div>
             {c.min!=null&&c.max!=null?
-              <div class="home-cat-price"><div class="home-cat-price-row"><span data-i18n="home.launch_range">LAUNCH RANGE</span><span class="home-cat-prices"><span data-usd={c.min}>{money(c.min)}</span><span aria-hidden="true">–</span><span data-usd={c.max}>{money(c.max)}</span></span></div><div class="home-cat-bar" aria-hidden="true"><i style={`--from:${c.from}%;--to:${c.to}%`}></i></div></div>
+              <div class="home-cat-price"><div class="home-cat-price-row"><span data-i18n="home.launch_range">LAUNCH RANGE</span><span class="home-cat-prices"><span data-usd={c.min}>{money(c.min)}</span><span aria-hidden="true">-</span><span data-usd={c.max}>{money(c.max)}</span></span></div><div class="home-cat-bar" aria-hidden="true"><i style={`--from:${c.from}%;--to:${c.to}%`}></i></div></div>
               :<p class="home-cat-price-missing" data-i18n="home.no_price">No launch price listed yet.</p>}
-            <div class="home-cat-foot"><span><span class="home-cat-foot-label" data-i18n="home.top_maker">MOST LISTED</span> <b>{c.top}</b>{c.topCount?` ×${c.topCount}`:''}</span><span class="home-cat-open"><span data-i18n="home.open_category">OPEN</span> <span aria-hidden="true">↗</span></span></div>
+            <div class="home-cat-foot"><span><span class="home-cat-foot-label" data-i18n="home.top_maker">MOST LISTED</span> <b><Brand name={c.top} variant="inline"/></b>{c.topCount?` ×${c.topCount}`:''}</span><span class="home-cat-open"><span data-i18n="home.open_category">OPEN</span> <span aria-hidden="true">↗</span></span></div>
           </a>)}
       </nav>
     </div>

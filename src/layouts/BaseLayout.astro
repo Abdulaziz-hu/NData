@@ -2,14 +2,16 @@
 import {ClientRouter} from 'astro:transitions';
 import '@fontsource/inter/latin-400.css'; import '@fontsource/inter/latin-600.css'; import '@fontsource/inter/latin-900.css'; import '@fontsource/dotgothic16/latin-400.css';
 import '../styles/tw.css'; import '../styles/style.css'; import '../styles/extra.css';
-import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import LocalNote from '../components/LocalNote.astro'; import Menu from '../components/Menu.astro'; import Credits from '../components/Credits.astro'; import Icon from '../components/Icon.astro'; import Search from '../components/Search.astro';
+import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import LocalNote from '../components/LocalNote.astro'; import Menu from '../components/Menu.astro'; import Credits from '../components/Credits.astro'; import Icon from '../components/Icon.astro'; import Search from '../components/Search.astro'; import IntroLoader from '../components/IntroLoader.astro';
 import {url} from '../utils/site'; import {TABS} from '../config';
 const {title,wide}=Astro.props;
 ---
 <!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title} | NData</title>
 <link rel="icon" href={url('assets/logos/ndata_logo.svg')}><link rel="manifest" href={url('manifest.webmanifest')}><meta name="theme-color" content="#d71920"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href={url('icons/180.png')}>
-<script is:inline>try{var h=document.documentElement,t=localStorage.theme,l=localStorage.lang;if(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)h.classList.add('dark-mode');if(l){h.lang=l;if(l==='ar')h.dir='rtl'}}catch(e){}</script><ClientRouter/></head>
-<body data-base={url()} data-riyal={url('assets/logos/Saudi_Riyal_Symbol.svg')}><div id="ts" aria-hidden="true"></div>
+<script is:inline>try{var h=document.documentElement,t=localStorage.theme,l=localStorage.lang;if(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)h.classList.add('dark-mode');if(l){h.lang=l;if(l==='ar')h.dir='rtl'}}catch(e){}</script>
+<script is:inline>(function(){var h=document.documentElement,k='ndata:intro:v1';try{var s=window.sessionStorage;if(s.getItem(k))return;s.setItem(k,'1');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;h.classList.add('intro-active');window.setTimeout(function(){h.classList.remove('intro-active');var n=document.querySelectorAll('[data-intro-inert]');for(var i=0;i<n.length;i++){n[i].removeAttribute('inert');delete n[i].dataset.introInert}},1900)}catch(e){}})();</script>
+<ClientRouter/></head>
+<body data-base={url()} data-riyal={url('assets/logos/Saudi_Riyal_Symbol.svg')}><IntroLoader/><div id="ts" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i18n="x.skip">Skip to content</a><Header/><main id="main" tabindex="-1" class={wide?'':'doc'}><slot/></main><Footer/>
 <nav class="tabs" aria-label="App" transition:persist="tabs">{TABS.map(([k,en,p,i])=><a data-p={p} href={url(p)}><Icon n={i}/><span data-i18n={k}>{en}</span></a>)}<button data-open="menu" aria-haspopup="dialog"><Icon n="menu"/><span data-i18n="x.menu">Menu</span></button></nav>
 <LocalNote/><Menu/><Credits/><Search/><button id="top" aria-label="Back to top" hidden transition:persist="top"><Icon n="arrow-up"/></button><div id="toast" role="status" aria-live="polite" transition:persist="toast"></div>
