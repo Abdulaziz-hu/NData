@@ -8,17 +8,17 @@
   "launch_price_usd": 199,
   "images": [
     {
-      "file": "assets/devices/smartphones/nothing-tech/nothing-cmf-phone-1-1.webp",
+      "file": "assets/devices/smartphones/nothing-tech/cmf/nothing-cmf-phone-1-1.webp",
       "source": "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0062_CMF-Phone-1-Black.png?v=1753757305&width=800&height=800&crop=center",
       "name": "Nothing"
     },
     {
-      "file": "assets/devices/smartphones/nothing-tech/nothing-cmf-phone-1-2.webp",
+      "file": "assets/devices/smartphones/nothing-tech/cmf/nothing-cmf-phone-1-2.webp",
       "source": "https://cdn.sanity.io/images/gtd4w1cq/production/dbd0880ca54d4c510873fe825d3cd0ef927e51fb-4096x2304.jpg?auto=format",
       "name": "Nothing"
     },
     {
-      "file": "assets/devices/smartphones/nothing-tech/nothing-cmf-phone-1-3.webp",
+      "file": "assets/devices/smartphones/nothing-tech/cmf/nothing-cmf-phone-1-3.webp",
       "source": "https://cdn.sanity.io/images/gtd4w1cq/production/bc7eaa1652e21f58043e1363ed76a2f77a987cfc-4096x2304.jpg?auto=format",
       "name": "Nothing"
     }
