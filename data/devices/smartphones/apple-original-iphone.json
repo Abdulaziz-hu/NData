@@ -7,9 +7,9 @@
   "release_date": "2007-06-29",
   "launch_price_usd": 599,
   "images": [
-    "assets/devices/smartphones/apple/apple-original-iphone-1.png",
-    "assets/devices/smartphones/apple/apple-original-iphone-2.png",
-    "assets/devices/smartphones/apple/apple-original-iphone-3.jpeg"
+    "assets/devices/smartphones/apple/apple-original-iphone-1.webp",
+    "assets/devices/smartphones/apple/apple-original-iphone-2.webp",
+    "assets/devices/smartphones/apple/apple-original-iphone-3.webp"
   ],
   "image_license": "Official product images © Apple Inc.",
   "summary": "The original iPhone, revolutionizing the smartphone industry with its intuitive interface and sleek design.",

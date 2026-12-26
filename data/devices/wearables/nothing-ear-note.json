@@ -7,9 +7,9 @@
   "release_date": "2026-12-08",
   "launch_price_usd": 292.72,
   "images": [
-  "assets/devices/wearables/nothing/nothing-ear-note-1.avif",
-  "assets/devices/wearables/nothing/nothing-ear-note-2.avif",
-  "assets/devices/wearables/nothing/nothing-ear-note-3.avif"
+  "assets/devices/wearables/nothing/nothing-ear-note-1.webp",
+  "assets/devices/wearables/nothing/nothing-ear-note-2.webp",
+  "assets/devices/wearables/nothing/nothing-ear-note-3.webp"
   ],
   "image_license": "Official product images © Nothing Technology",
   "summary": "Nothing's best in-ear audio meets their first AI notetaker. Built with the Essential app to handle the details, it comes wrapped in a brutalist design that looks better than the rest.",
