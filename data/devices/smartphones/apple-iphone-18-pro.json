@@ -7,9 +7,9 @@
   "release_date": "2026-09-18",
   "launch_price_usd": 1199,
   "images": [
-    "assets/devices/smartphones/apple/apple-iphone-18-pro-1.png",
-    "assets/devices/smartphones/apple/apple-iphone-18-pro-2.png",
-    "assets/devices/smartphones/apple/apple-iphone-18-pro-3.png"
+    "assets/devices/smartphones/apple/apple-iphone-18-pro-1.webp",
+    "assets/devices/smartphones/apple/apple-iphone-18-pro-2.webp",
+    "assets/devices/smartphones/apple/apple-iphone-18-pro-3.webp"
   ],
   "image_license": "Official product images © Apple Inc.",
   "summary": "Pro-tier 2026 iPhone featuring a 6.3-inch ProMotion OLED display, A20 Pro chip, 48MP Pro Fusion camera system, and USB-C up to 10Gb/s.",

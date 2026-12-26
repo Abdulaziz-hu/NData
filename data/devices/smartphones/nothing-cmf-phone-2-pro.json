@@ -1,0 +1,47 @@
+{
+  "id": "nothing-cmf-phone-2-pro",
+  "logo": "companies/nothing-tech/nothing-tech-logo.svg",
+  "name": "Nothing CMF Phone 2 Pro",
+  "category": "smartphones",
+  "manufacturer": "Nothing",
+  "release_date": "2025-05-05",
+  "launch_price_usd": 279,
+  "images": [
+    {
+      "file": "assets/devices/smartphones/nothing-tech/cmf/nothing-cmf-phone-2-pro-1.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/6e4bf0e299a6b954459f9683b4373083a33e878e-4096x2304.jpg?auto=format",
+      "name": "Nothing"
+    },
+    {
+      "file": "assets/devices/smartphones/nothing-tech/cmf/nothing-cmf-phone-2-pro-2.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/1c16b46f960141beb04e38ff5226f8caad9e9c1d-4096x2304.jpg?auto=format",
+      "name": "Nothing"
+    }
+  ],
+  "image_license": "Official product images © Nothing Technology",
+  "summary": "Modular mid-range smartphone by CMF by Nothing featuring a 6.77-inch 120Hz Flexible AMOLED display, Dimensity 7300 Pro 5G chip, triple rear camera system with 2x telephoto, and NFC.",
+  "specs": {
+    "display": "6.77\" Flexible AMOLED, 1080×2392 (387 ppi), 120Hz, 3000 nits peak, Panda Glass",
+    "capacity": "128GB / 256GB (expandable up to 2TB)",
+    "camera": "50MP main (f/1.88, EIS) + 50MP 2x telephoto (f/1.85) + 8MP ultra-wide (119.5°), 16MP front",
+    "battery": "5,000 mAh, 33W charging, 5W reverse wired",
+    "chip": "MediaTek Dimensity 7300 Pro 5G (8-core, up to 2.5 GHz, 4 nm)",
+    "ram": "8GB",
+    "operating_system": "Nothing OS 3.2 (Android 15); 3 yrs OS / 6 yrs security updates",
+    "dimensions": "164 × 78 × 7.8 mm",
+    "weight": "185 g",
+    "durability": "IP54 dust & water resistance",
+    "cellular": "Dual Nano-SIM (eSIM Japan only), 5G (NSA & SA), LTE-Advanced",
+    "wireless": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax), Bluetooth 5.4, NFC (excludes India), GPS/GLONASS/BDS/Galileo/QZSS",
+    "security_and_controls": "In-screen optical fingerprint scanner",
+    "sensors": "Accelerometer, electronic compass, ambient light, gyro, proximity, X-axis linear vibrator",
+    "video": "4K 30 fps, 1080p 30/60 fps, slo-mo 120 fps, EIS",
+    "environmental": "100% plastic-free packaging",
+    "in_the_box": "CMF Phone 2 Pro, USB-C cable (100 cm), pre-applied screen protector, phone case, SIM ejector, documentation"
+  },
+  "sources": {
+    "Official Product Page": "https://intl.nothing.tech/products/cmf-phone-2-pro?Colour=Orange&Capacity=8%2B256GB",
+    "iFixit Repair Guide": "https://www.ifixit.com/Device/CMF_Phone_2_Pro"
+  },
+  "last_updated": "2026-12-26"
+}

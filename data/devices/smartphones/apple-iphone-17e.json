@@ -7,9 +7,9 @@
   "release_date": "2026-03-11",
   "launch_price_usd": 699,
   "images": [
-    "assets/devices/smartphones/apple/apple-iphone-17e-1.png",
+    "assets/devices/smartphones/apple/apple-iphone-17e-1.webp",
     "assets/devices/smartphones/apple/apple-iphone-17e-2.webp",
-    "assets/devices/smartphones/apple/apple-iphone-17e-3.jpg"
+    "assets/devices/smartphones/apple/apple-iphone-17e-3.webp"
   ],
   "image_license": "Official product images © Apple Inc.",
   "summary": "The entry-level iPhone 17 model with A19 performance, a 48MP Fusion camera, 256GB base storage, and 15W MagSafe/Qi2.",
