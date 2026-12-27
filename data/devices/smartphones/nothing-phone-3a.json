@@ -1,0 +1,46 @@
+{
+  "id": "nothing-phone-3a",
+  "logo": "companies/nothing-tech/nothing-tech-logo.svg",
+  "name": "Nothing Phone (3A)",
+  "category": "smartphones",
+  "manufacturer": "Nothing",
+  "release_date": "2025-03-11",
+  "launch_price_usd": 379,
+  "images": [
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-3a-1.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/c4cda11375316a64a6dc26d5bfa032503480cc5b-1537x1154.jpg",
+      "name": "Nothing"
+    },
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-3a-2.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/3c5ba7ae880be87ae2873603741be7be93bc5ac1-1537x1153.jpg",
+      "name": "Nothing"
+    }
+  ],
+  "image_license": "Official product images © Nothing",
+  "summary": "Mid-range smartphone by Nothing featuring the Glyph Interface, a 6.77-inch 120Hz Flexible AMOLED display, Snapdragon 7s Gen 3 5G chip, and triple rear cameras with a 50MP 2x telephoto lens.",
+  "specs": {
+    "display": "6.77\" Flexible AMOLED, 1080×2392 (387 ppi), 120Hz, 3000 nits peak, Panda Glass",
+    "capacity": "128GB / 256GB",
+    "camera": "50MP main (f/1.88, OIS/EIS) + 50MP 2x telephoto (f/2.0, EIS) + 8MP ultra-wide (120°), 32MP front (f/2.2)",
+    "battery": "5,000 mAh, 50W charging (50% in 19 min, 100% in 56 min), 7.5W reverse wired",
+    "dimensions": "163.5 × 77.5 × 8.35 mm",
+    "weight": "208 g",
+    "cellular": "Dual Nano-SIM (eSIM Japan only), 5G (NSA & SA, 4x4 MIMO), LTE 4x4 MIMO",
+    "wireless": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax), Bluetooth 5.4, NFC (Google Pay), GPS/GLONASS/BDS/Galileo/QZSS",
+    "operating_system": "Nothing OS 3.1 (Android 15); 3 yrs OS / 6 yrs security updates",
+    "durability": "IP64 dust & water resistance",
+    "security_and_controls": "In-screen optical fingerprint scanner",
+    "audio": "Dual stereo speakers, 2 high-definition mics, linear haptic motor",
+    "in_the_box": "Nothing Phone (3a), USB-C cable, pre-applied screen protector, SIM ejector, safety card",
+    "chip": "Qualcomm Snapdragon 7s Gen 3 5G (8-core, up to 2.5 GHz, 4 nm)",
+    "sensors": "Accelerometer, electronic compass, front ambient light sensor, gyroscope, proximity sensor",
+    "ram": "8GB / 12GB"
+  },
+  "sources": {
+    "Official Page": "https://intl.nothing.tech/products/phone-3a?Colour=White&Capacity=12%2B256GB",
+    "iFixit Repair Guide": "https://www.ifixit.com/Device/Nothing_Phone_%283a%29"
+  },
+  "last_updated": "2026-12-27"
+}
