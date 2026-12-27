@@ -7,4 +7,4 @@ const href=(p:string)=>/^https?:/.test(p)?p:url(p);
 <nav class="dn" aria-label="Main">{NAV.map(([k,en,p])=><a class="navl" data-p={/^https?:/.test(p)?undefined:p} href={href(p)} rel={/^https?:/.test(p)?'noopener':undefined} data-i18n={k}>{en}</a>)}</nav>
 <div class="dr"><button type="button" class="ib" data-open-search data-i18n-aria="search.label" aria-label="Search the whole site"><Icon n="search"/></button><a id="bookmarks-link" class="ib bm-link" href={url('bookmarks')} data-p="bookmarks" aria-label="Bookmarks"><Icon n="bookmark"/><span id="bookmark-count" class="bm-count" hidden></span></a>
 <span class="hm"><Combo kind="cur" id="cur-h"/></span><span class="hm"><Combo kind="lang" id="lang-h" icon="globe"/></span>
-<button class="ib" data-theme aria-label="Toggle theme"><Icon n="moon"/></button><button class="btn-raw install hm" hidden data-i18n="x.install">INSTALL PWA</button></div></div></header>
+<button class="ib" data-theme aria-label="Toggle theme"><Icon n="moon"/></button><button type="button" class="btn-raw install hm" data-open="get" aria-haspopup="dialog" data-i18n="x.install">INSTALL PWA</button></div></div></header>

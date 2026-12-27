@@ -153,5 +153,23 @@
     "ok": "OK",
     "more": "Mehr erfahren",
     "stats": "Statistiken"
+  },
+  "get": {
+      "title": "N(DATA) holen",
+      "intro": "Wie möchtest du es nutzen?",
+      "pwa": "Web-App installieren (PWA)",
+      "pwaDesc": "Schnell über den Browser installiert. Ideal zum Stöbern.",
+      "app": "Desktop-App herunterladen",
+      "appDesc": "Für Mitwirkende und Entwickler, die Git kennen.",
+      "back": "Zurück",
+      "loading": "Versionen werden geladen...",
+      "error": "Die Versionen konnten nicht geladen werden. Lade sie direkt auf GitHub herunter.",
+      "empty": "Noch keine Downloads verfügbar.",
+      "all": "Alle Versionen auf GitHub",
+      "yours": "Dein System",
+      "version": "Version",
+      "pre": "Vorabversion",
+      "manual": "Öffne das Browsermenü und wähle App installieren oder Zum Startbildschirm hinzufügen. Fehlt der Eintrag, unterstützt dein Browser das nicht oder die App ist schon installiert.",
+      "done": "Installiert."
   }
 }

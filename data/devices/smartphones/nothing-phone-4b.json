@@ -1,0 +1,54 @@
+{
+  "id": "nothing-phone-4b",
+  "logo": "companies/nothing-tech/nothing-tech-logo.svg",
+  "name": "Nothing Phone (4B)",
+  "category": "smartphones",
+  "manufacturer": "Nothing",
+  "release_date": "2026-07-17",
+  "launch_price_usd": 399,
+  "images": [
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-4b-1.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/2eb88fb5deb253f018df84f00d0204f5b8b544e5-4096x2304.webp?auto=format",
+      "name": "Nothing"
+    },
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-4b-2.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/047280705c8b9ed3fe6d58b556c4ba111a22ae80-4096x2305.webp?auto=format",
+      "name": "Nothing"
+    },
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-4b-3.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/250e7c35b78a088300755d4699daec2834a24ebc-2160x2160.webp",
+      "name": "Nothing"
+    }
+  ],
+  "image_license": "Official product images © Nothing",
+  "summary": "Budget-friendly smartphone by Nothing featuring the Glyph Bar, a 6.77-inch 120Hz Super AMOLED display, Snapdragon 6 Gen 4 chip, 50MP OIS main camera, and IP64 water resistance.",
+  "specs": {
+    "display": "6.77\" Super AMOLED, 1080×2344 (381 ppi), 120Hz, 2000 nits peak, Dragontrail Pro Glass",
+    "capacity": "128GB / 256GB (India only), UFS 2.2",
+    "camera": "50MP main (f/1.8, OIS/EIS) + 8MP ultra-wide (f/2.2, 119.5°), 16MP front",
+    "battery": "5,200 mAh (6,000 mAh India), 33W wired, 7.5W reverse wired",
+    "dimensions": "164.4 × 78.2 × 8.6 mm",
+    "weight": "210 g",
+    "cellular": "Dual Nano-SIM (eSIM Japan only), 5G (NSA & SA), LTE",
+    "wireless": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2.4G/5G), Bluetooth 6.0, NFC (excludes India), GPS/GLONASS/BDS/Galileo/QZSS",
+    "operating_system": "Nothing OS 4.1 (Android 16); 3 yrs OS / 6 yrs security updates",
+    "durability": "IP64 dust & water resistance (25 cm up to 20 min)",
+    "security_and_controls": "In-screen optical fingerprint scanner",
+    "audio": "Dual stereo speakers, 2 high-definition mics",
+    "in_the_box": "Nothing Phone (4b), USB-C cable (100 cm), pre-applied screen protector, phone case, SIM ejector, documentation",
+    "chip": "Qualcomm Snapdragon 6 Gen 4 (8-core, up to 2.3 GHz, 4 nm)",
+    "video": "4K 30 fps, 1080p 30/60 fps, slo-mo 1080p 120 fps",
+    "environmental": "54.7 kg CO2e carbon footprint, >99% plastic-free packaging",
+    "ram": "8GB LPDDR4X",
+    "colors": "White, Black, Blue (web exclusive)",
+    "gpu": "Qualcomm® Adreno™ 810"
+  },
+  "sources": {
+    "Official page": "https://intl.nothing.tech/products/phone-4b?Colour=Blue&Capacity=8%2B128GB",
+    "iFixit Repair Guide": "https://www.ifixit.com/Device/Nothing_Phone_%284b%29"
+  },
+  "last_updated": "2026-12-27"
+}
