@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+const releases='https://github.com/Abdulaziz-hu/NData-Studio-Releases/releases';
+---
+<dialog id="get" aria-labelledby="gt" transition:persist="get">
+<div class="get-head"><h2 id="gt" data-i18n="get.title">Get N(DATA)</h2><button type="button" class="ib ib-close" data-close aria-label="Close"><Icon n="x"/></button></div>
+<div data-view="choose"><p class="mb-3" data-i18n="get.intro">How would you like to use it?</p>
+<div class="get-list">
+<button type="button" class="get-opt" data-get="pwa"><span><b data-i18n="get.pwa">Install the web app (PWA)</b><small data-i18n="get.pwaDesc">Quick install from your browser. Best for browsing.</small></span><Icon n="globe"/></button>
+<button type="button" class="get-opt" data-get="app"><span><b data-i18n="get.app">Download the desktop app</b><small data-i18n="get.appDesc">For contributors and developers who know Git.</small></span><Icon n="download"/></button>
+</div><p class="get-msg" data-get-hint role="status"></p></div>
+<div data-view="app" hidden><p class="get-msg" data-get-status role="status"></p><div data-get-files></div>
+<div class="get-foot"><button type="button" class="get-back" data-get="back"><span class="arr"><Icon n="arrow-left" c="ic4"/></span><span data-i18n="get.back">Back</span></button><a href={releases} target="_blank" rel="noopener noreferrer" data-i18n="get.all">All releases on GitHub</a></div></div>
+</dialog>

@@ -5,6 +5,7 @@ import {say,paint,cur,currencies} from './ui';
 import {swipeClose} from './sheet';
 import {getBookmarks,subscribeBookmarks} from './bookmarks';
 import {initIntro} from './intro';
+import './get-app';
 initIntro();
 const $=(s:string,r:ParentNode=document)=>r.querySelector(s) as any,$$=(s:string)=>[...document.querySelectorAll<HTMLElement>(s)];
 const root=document.documentElement,base=document.body.dataset.base!;
@@ -40,18 +41,12 @@ document.addEventListener('click',e=>{const t=e.target as HTMLElement;
  if(t instanceof HTMLDialogElement&&t.open){const r=t.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return t.close()}
  const b=t.closest?.('button,a') as HTMLElement|null;if(!b)return;
  if(b.dataset.theme!==undefined){store('theme',root.classList.contains('dark-mode')?'light':'dark');applyRoot()}
- const o=b.dataset.open;if(o){const m=$('#menu') as HTMLDialogElement;if(o==='credits'&&m.open)m.close();($('#'+o) as HTMLDialogElement).showModal()}
+ const o=b.dataset.open;if(o){const m=$('#menu') as HTMLDialogElement;if((o==='credits'||o==='get')&&m.open)m.close();($('#'+o) as HTMLDialogElement).showModal()}
  if(b.hasAttribute('data-close'))(b.closest('dialog') as HTMLDialogElement).close();
  if(b.matches('#menu a'))($('#menu') as HTMLDialogElement).close()});
 swipeClose($('#menu'));
 // Small notice about local settings. It never covers content.
 const ln=$('#ln');if(!store('ack'))setTimeout(()=>ln.hidden=false,1500);ln.querySelector('button').onclick=()=>{store('ack','1');ln.hidden=true};
-// Install as an app
-let ask:any;const installs=$$('.install'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!(navigator as any).standalone;
-if(ios)installs.forEach(b=>b.hidden=false);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;installs.forEach(b=>b.hidden=false)});
-installs.forEach(b=>b.onclick=async()=>{if(ask){await ask.prompt();ask=null;installs.forEach(x=>x.hidden=true)}else say(tr('x.ios','Tap Share, then Add to Home Screen.'))});
-addEventListener('appinstalled',()=>installs.forEach(b=>b.hidden=true));
 if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(base+'sw.js');
 // Back to top, using an observer instead of scroll events
 const topBtn=$('#top');topBtn.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});

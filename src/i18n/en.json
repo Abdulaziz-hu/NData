@@ -227,5 +227,23 @@
     "ok": "OK",
     "more": "Learn more",
     "stats": "Stats"
+  },
+  "get": {
+      "title": "Get N(DATA)",
+      "intro": "How would you like to use it?",
+      "pwa": "Install the web app (PWA)",
+      "pwaDesc": "Quick install from your browser. Best for browsing.",
+      "app": "Download the desktop app",
+      "appDesc": "For contributors and developers who know Git.",
+      "back": "Back",
+      "loading": "Loading releases...",
+      "error": "Could not load the releases. Get them on GitHub instead.",
+      "empty": "No downloads are available yet.",
+      "all": "All releases on GitHub",
+      "yours": "Your system",
+      "version": "Version",
+      "pre": "pre-release",
+      "manual": "Open your browser menu and choose Install app or Add to Home screen. If you do not see it, your browser may not support it or the app is already installed.",
+      "done": "Installed."
   }
 }
