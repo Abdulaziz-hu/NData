@@ -1,0 +1,51 @@
+{
+  "id": "nothing-phone-2a",
+  "logo": "companies/nothing-tech/nothing-tech-logo.svg",
+  "name": "Nothing Phone (2A)",
+  "category": "smartphones",
+  "manufacturer": "Nothing",
+  "release_date": "2024-03-12",
+  "launch_price_usd": 349,
+  "images": [
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-2a-1.webp",
+      "source": "https://image.mux.com/MuNV9oQqyX9VnI500xsMr7Ezdf7IJ027tzhKeDdSQ01tAQ/thumbnail.webp?time=0",
+      "name": "Nothing"
+    },
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-2a-2.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/06f15ea2b5e76d836cd8fa6629d452072763d7d9-4096x2304.jpg?auto=format",
+      "name": "Nothing"
+    },
+    {
+      "file": "assets/devices/smartphones/nothing-tech/nothing/nothing-phone-2a-3.webp",
+      "source": "https://cdn.sanity.io/images/gtd4w1cq/production/3f41de885d4873457f1075d0af7c45432cac3f87-4096x2304.jpg?auto=format",
+      "name": "Nothing"
+    }
+  ],
+  "image_license": "Official product images © Nothing",
+  "summary": "Mid-range smartphone by Nothing featuring the signature Glyph Interface, a 6.7-inch 120Hz Flexible AMOLED display, dual 50MP rear cameras, and a 5,000 mAh battery.",
+  "specs": {
+    "display": "6.7\" Flexible AMOLED, 1084×2412 (394 ppi), 30–120Hz, 1300 nits peak, Gorilla Glass 5",
+    "capacity": "128GB / 256GB",
+    "camera": "50MP main (f/1.88, OIS/EIS) + 50MP ultra-wide (f/2.2, 114°), 32MP front (f/2.2)",
+    "front_camera": "32MP front (f/2.2)",
+    "battery": "5,000 mAh, 45W charging (50% in 23 min, 100% in 59 min)",
+    "ram": "8GB / 12GB",
+    "operating_system": "Nothing OS 3.0 (Android 15)",
+    "dimensions": "161.74 × 76.32 × 8.55 mm",
+    "weight": "190 g",
+    "durability": "IP54 dust & water resistance",
+    "cellular": "Dual Nano-SIM (no eSIM), 5G (NSA & SA), LTE 4x4 MIMO",
+    "wireless": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2x2 MIMO), Bluetooth 5.3, NFC (Google Pay), GPS/GLONASS/BDS/Galileo/QZSS",
+    "security_and_controls": "In-screen optical fingerprint scanner, Face Unlock",
+    "audio": "Stereo speakers, linear haptic motor",
+    "in_the_box": "Nothing Phone (2a), USB-C cable, pre-applied screen protector, SIM ejector, documentation",
+    "environmental": "100% recycled aluminum mid-frame, plastic-free packaging"
+  },
+  "sources": {
+    "Official Page": "https://intl.nothing.tech/products/phone-2a?Colour=Milk&Capacity=12%2B256GB",
+    "iFixit Repair Guide": "https://www.ifixit.com/Device/Nothing_Phone_%282a%29"
+  },
+  "last_updated": "2026-12-27"
+}
